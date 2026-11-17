@@ -9,6 +9,9 @@ export const logger = createLogger({
     theme: 'colored',
 });
 
+// A client controls this header, and every entry keeps it in memory
+const MAX_PLATFORM_LENGTH = 64;
+
 const SECRET_PATH = /^(\/v\d+\/(?:chat|tic-tac-toe))\/(?!clear$|fetch$|forfeit$|list$|play$|private$)[^/]+/;
 
 /**
@@ -56,7 +59,10 @@ export function loggerMiddleware(req: Request, res: Response, next: NextFunction
     }
 
     const startTime = Date.now();
-    const platform = (req.headers['sec-ch-ua-platform'] as string)?.replace(/"/g, '');
+    const header = req.headers['sec-ch-ua-platform'] as string | undefined;
+
+    // A copy, since a slice would keep the whole header in memory
+    const platform = header && Buffer.from(header.replace(/"/g, '').slice(0, MAX_PLATFORM_LENGTH)).toString();
 
     res.on('finish', () => {
         const status = res.statusCode === 304 ? 200 : res.statusCode;
