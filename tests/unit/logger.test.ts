@@ -1,7 +1,10 @@
 import { strict as assert } from 'node:assert';
+import { EventEmitter } from 'node:events';
 import { describe, test } from 'node:test';
 
-import { redactPath, redactQuery } from '../../src/middleware/logger.js';
+import type { Request, Response } from 'express';
+
+import { logger, loggerMiddleware, redactPath, redactQuery } from '../../src/middleware/logger.js';
 
 describe('redactQuery', () => {
     test('drops the values and keeps the parameter names', () => {
@@ -75,5 +78,39 @@ describe('redactPath sub-routes', () => {
     test('identifiers are still masked', () => {
         assert.equal(redactPath('/v5/chat/9f2c8ab1'), '/v5/chat/[redacted]');
         assert.equal(redactPath('/v5/tic-tac-toe/NOPE42'), '/v5/tic-tac-toe/[redacted]');
+    });
+});
+
+describe('loggerMiddleware platform', () => {
+    /**
+     * Runs one finished request through the middleware.
+     *
+     * @param platform - Value of the sec-ch-ua-platform header
+     * @returns The platform field the logger kept for the request
+     */
+    function platformLogged(platform: string): unknown {
+        const res = Object.assign(new EventEmitter(), { statusCode: 200 });
+        const req = { method: 'GET', originalUrl: '/v5/color', headers: { 'sec-ch-ua-platform': platform } };
+
+        loggerMiddleware(req as unknown as Request, res as unknown as Response, () => undefined);
+        res.emit('finish');
+        return (logger.entries().at(-1) as unknown as { platform?: unknown }).platform;
+    }
+
+    test('drops the quotes of a browser value', () => {
+        assert.equal(platformLogged('"Linux"'), 'Linux');
+    });
+
+    test('keeps the first 64 characters of a longer value, so a client cannot fill the log buffer', () => {
+        assert.equal(platformLogged('x'.repeat(15_000)), 'x'.repeat(64));
+        assert.equal(platformLogged(`${'a'.repeat(30)}${'b'.repeat(100)}`), `${'a'.repeat(30)}${'b'.repeat(34)}`);
+    });
+
+    test('counts the characters left once the quotes are dropped', () => {
+        assert.equal(platformLogged(`"${'y'.repeat(100)}"`), 'y'.repeat(64));
+    });
+
+    test('keeps an empty value empty', () => {
+        assert.equal(platformLogged(''), '');
     });
 });
