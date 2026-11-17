@@ -1,9 +1,11 @@
 import { isIP, isIPv4, isIPv6 } from 'node:net';
 
+import { createCounter, createLimiter, createQuota, type Quota } from '@moxon/limiter';
 import type { NextFunction, Request, Response } from 'express';
 
-import { getPlan, globalLimit } from '../config/plans.js';
+import { getPlan, globalLimit, plans } from '../config/plans.js';
 import {
+    RATE_LIMIT_HOUR,
     RATE_LIMIT_IPV6_NETWORK,
     RATE_LIMIT_IPV6_PREFIX,
     RATE_LIMIT_NETWORK_FACTOR,
@@ -11,14 +13,13 @@ import {
     SESSION_TTL,
 } from '../constants.js';
 import { ipLimits } from '../storage/index.js';
-import type { IpLimits } from '../types/storage.js';
 import { error } from '../utils/response.js';
 
 export interface RateLimiterOptions {
     now?: () => number;
     burst?: boolean;
     global?: number;
-    limits?: IpLimits;
+    limits?: Quota;
 }
 
 /**
@@ -96,39 +97,6 @@ export function networkKey(ip: string): string | null {
 }
 
 /**
- * Drops the hourly counters left from past hours and the burst timestamps outside the window.
- *
- * @param limits - Hourly counters, keyed by client
- * @param bursts - Timestamps of recent requests, keyed by client
- * @param now - Current time in milliseconds
- * @param networks - Admitted requests per IPv6 network, with the epoch hour they were counted in
- */
-export function sweep(
-    limits: IpLimits,
-    bursts: Map<string, number[]>,
-    now: number,
-    networks: Map<string, { hour: number; count: number }> = new Map(),
-): void {
-    const currentHour = String(Math.floor(now / 3600000) % 24);
-    for (const key of Object.keys(limits)) {
-        const hours = Object.keys(limits[key]!);
-        if (hours.length === 0 || (hours.length === 1 && hours[0] !== currentHour)) {
-            delete limits[key];
-        }
-    }
-
-    for (const [key, times] of bursts) {
-        const recent = times.filter((t) => now - t < RATE_LIMIT_WINDOW);
-        if (recent.length) bursts.set(key, recent);
-        else bursts.delete(key);
-    }
-
-    for (const [key, { hour }] of networks) {
-        if (hour !== Math.floor(now / 3600000)) networks.delete(key);
-    }
-}
-
-/**
  * Builds a rate limiting middleware with its own counters.
  *
  * A request is checked against the instance-wide hourly budget, then against
@@ -137,21 +105,28 @@ export function sweep(
  * request that passes every check uses the instance-wide and network budgets,
  * so a client being refused cannot exhaust them for everybody else. A forged
  * proxy header that is not an IP address counts as the socket peer instead.
+ * The counters are the limiters of @moxon/limiter, all driven by the clock.
  *
- * @param options - Clock, burst switch, instance-wide budget and hourly store, each with a production default
+ * @param options - Clock, burst switch, instance-wide budget and hourly quota, each with a production default; the quota must be created with countRefused: true
  * @returns An Express middleware enforcing the limits
  */
 export function createRateLimiter(
     options: RateLimiterOptions = {},
 ): (req: Request, res: Response, next: NextFunction) => void {
     const { now = Date.now, burst = true, global = globalLimit, limits = ipLimits } = options;
-    const bursts = new Map<string, number[]>();
-    const networks = new Map<string, { hour: number; count: number }>();
+    const fallback = plans.default!;
 
-    let requests = 0;
-    let resetTime = now() + SESSION_TTL;
+    // Placeholder caps, since every call passes the cap of the plan of its request
+    const bursts = createLimiter({ window: RATE_LIMIT_WINDOW, client: fallback.burst, countRefused: true });
+    const networks = createQuota({ window: RATE_LIMIT_HOUR, limit: fallback.hourly });
+    const budget = createCounter({ window: SESSION_TTL, limit: fallback.hourly, start: now() });
 
-    setInterval(() => sweep(limits, bursts, now(), networks), SESSION_TTL).unref();
+    setInterval(() => {
+        const time = now();
+        bursts.sweep(time);
+        limits.sweep(time);
+        networks.sweep(time);
+    }, SESSION_TTL).unref();
 
     return (req: Request, res: Response, next: NextFunction): void => {
         const address = req.ip && isIP(req.ip) ? req.ip : req.socket.remoteAddress || '';
@@ -160,9 +135,6 @@ export function createRateLimiter(
         const token = req.headers.authorization?.split(' ')[1] || '';
 
         const time = now();
-        const minute = String(Math.floor(time / 60000) % 60);
-        const hour = String(Math.floor(time / 3600000) % 24);
-        const epochHour = Math.floor(time / 3600000);
 
         const match = getPlan(token);
         if (!match) {
@@ -172,63 +144,41 @@ export function createRateLimiter(
 
         const { plan } = match;
 
-        if (time > resetTime) {
-            requests = 0;
-            resetTime = time + SESSION_TTL;
-        }
-
-        if (requests >= Math.max(global, plan.hourly)) {
-            res.setHeader('Retry-After', Math.ceil((resetTime - time) / 1000));
+        const total = budget.peek(time, Math.max(global, plan.hourly));
+        if (!total.ok) {
+            res.setHeader('Retry-After', total.retryAfter);
             error(res, 429, 'Global rate limit exceeded.');
             return;
         }
 
-        if (burst) {
-            const recent = (bursts.get(key) ?? []).filter((t) => time - t < RATE_LIMIT_WINDOW);
-            recent.push(time);
-            bursts.set(key, recent);
-
-            if (recent.length > plan.burst) {
-                res.setHeader('Retry-After', Math.ceil(RATE_LIMIT_WINDOW / 1000));
-                error(res, 429, 'Too many requests, please slow down.');
-                return;
-            }
+        if (burst && !bursts.check(key, time, plan.burst).ok) {
+            res.setHeader('Retry-After', Math.ceil(RATE_LIMIT_WINDOW / 1000));
+            error(res, 429, 'Too many requests, please slow down.');
+            return;
         }
 
-        if (!Object.hasOwn(limits, key)) limits[key] = Object.create(null);
-        const hours = limits[key]!;
-        if (!Object.hasOwn(hours, hour)) hours[hour] = Object.create(null);
-        const minutes = hours[hour]!;
-        minutes[minute] = (minutes[minute] ?? 0) + 1;
+        const hourly = limits.check(key, time, plan.hourly);
 
-        const hourTotal = Object.values(minutes).reduce((sum, count) => sum + count, 0);
-        const hourEnds = Math.ceil(time / 3600000) * 3600000;
+        res.setHeader('X-RateLimit-Limit', hourly.limit);
+        res.setHeader('X-RateLimit-Remaining', hourly.remaining);
+        res.setHeader('X-RateLimit-Reset', hourly.resetAt);
 
-        res.setHeader('X-RateLimit-Limit', plan.hourly);
-        res.setHeader('X-RateLimit-Remaining', Math.max(0, plan.hourly - hourTotal));
-        res.setHeader('X-RateLimit-Reset', Math.floor(hourEnds / 1000));
-
-        if (hourTotal > plan.hourly) {
-            res.setHeader('Retry-After', Math.ceil((hourEnds - time) / 1000));
+        if (!hourly.ok) {
+            res.setHeader('Retry-After', hourly.retryAfter);
             error(res, 429, `You have exceeded the limit of ${plan.hourly} requests per hour.`);
             return;
         }
 
-        for (const h of Object.keys(hours)) {
-            if (h !== hour) delete hours[h];
-        }
-
         // Each /64 has its own quota, so a subscriber holding many of them is also capped as a whole
-        const used = network ? networks.get(network) : undefined;
-        const networkTotal = used?.hour === epochHour ? used.count : 0;
-        if (network && networkTotal >= plan.hourly * RATE_LIMIT_NETWORK_FACTOR) {
-            res.setHeader('Retry-After', Math.ceil((hourEnds - time) / 1000));
+        const area = network ? networks.peek(network, time, plan.hourly * RATE_LIMIT_NETWORK_FACTOR) : null;
+        if (area && !area.ok) {
+            res.setHeader('Retry-After', area.retryAfter);
             error(res, 429, 'Too many requests from your network.');
             return;
         }
 
-        requests++;
-        if (network) networks.set(network, { hour: epochHour, count: networkTotal + 1 });
+        budget.commit(time);
+        if (network) networks.commit(network, time);
         next();
     };
 }

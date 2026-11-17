@@ -44,11 +44,3 @@ export interface ChallengeStorage {
     usedNonces: Map<string, number>;
     attempts?: Map<string, { count: number; exp: number }>;
 }
-
-export interface IpLimits {
-    [ip: string]: {
-        [hour: string]: {
-            [minute: string]: number;
-        };
-    };
-}

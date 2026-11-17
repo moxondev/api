@@ -42,7 +42,7 @@ router.get('/health', (_req: Request, res: Response) => {
             heap_used: `${(mem.heapUsed / 1024 / 1024).toFixed(1)} MB`,
             heap_total: `${(mem.heapTotal / 1024 / 1024).toFixed(1)} MB`,
         },
-        connections: Object.keys(ipLimits).length,
+        connections: ipLimits.size,
         logs: logger.entries().length,
     });
 });
