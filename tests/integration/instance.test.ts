@@ -5,6 +5,7 @@ import { after, afterEach, before, describe, test } from 'node:test';
 
 import app from '../../src/app.js';
 import { env } from '../../src/config/env.js';
+import { ipLimits } from '../../src/storage/index.js';
 
 // Save the instance metadata and logs token so we can restore them after each test
 const saved = {
@@ -170,5 +171,16 @@ describe('request log redaction, end to end', () => {
             urls.some((u) => u.includes('SUPERSECRET')),
             false,
         );
+    });
+});
+
+describe('/health connections', () => {
+    test('counts the clients of the hourly quota', async () => {
+        const { body: before } = await getJson('/health');
+        assert.equal(typeof before.connections, 'number');
+
+        ipLimits.check('health-test-client', Date.now(), 1);
+        const { body: after } = await getJson('/health');
+        assert.equal(after.connections, (before.connections as number) + 1);
     });
 });

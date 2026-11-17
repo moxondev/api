@@ -1,18 +1,13 @@
 import { strict as assert } from 'node:assert';
-import { describe, test } from 'node:test';
+import { describe, mock, test } from 'node:test';
 
+import { createQuota, type Quota } from '@moxon/limiter';
 import type { Request, Response } from 'express';
 
 import { plans } from '../../src/config/plans.js';
-import { RATE_LIMIT_WINDOW, SESSION_TTL } from '../../src/constants.js';
-import {
-    clientKey,
-    createRateLimiter,
-    networkKey,
-    type RateLimiterOptions,
-    sweep,
-} from '../../src/middleware/ratelimit.js';
-import type { IpLimits } from '../../src/types/storage.js';
+import { RATE_LIMIT_HOUR, RATE_LIMIT_WINDOW, SESSION_TTL } from '../../src/constants.js';
+import { clientKey, createRateLimiter, networkKey, type RateLimiterOptions } from '../../src/middleware/ratelimit.js';
+import { ipLimits } from '../../src/storage/index.js';
 
 interface Outcome {
     passed: boolean;
@@ -30,16 +25,16 @@ const BURST = plans.default!.burst;
  * Builds a limiter on a private store with a clock the test moves by hand.
  *
  * @param options - Limiter options overriding the defaults used here
- * @returns The request helper, the clock setter and the private hourly store
+ * @returns The request helper, the clock setter and the private hourly quota
  */
 function setup(options: RateLimiterOptions = {}): {
     send: (ip: string, authorization?: string, peer?: string) => Outcome;
     flood: (ips: (i: number) => string, count: number) => Outcome[];
     at: (time: number) => void;
-    limits: IpLimits;
+    limits: Quota;
 } {
     let time = START;
-    const limits: IpLimits = options.limits ?? Object.create(null);
+    const limits = options.limits ?? createQuota({ window: RATE_LIMIT_HOUR, limit: HOURLY, countRefused: true });
     const limiter = createRateLimiter({ now: () => time, burst: false, ...options, limits });
 
     const send = (ip: string, authorization?: string, peer?: string): Outcome => {
@@ -83,6 +78,11 @@ describe('rate limiter: admitted requests', () => {
             'x-ratelimit-remaining': String(HOURLY - 1),
             'x-ratelimit-reset': String(Date.UTC(2026, 0, 1, 11) / 1000),
         });
+        assert.deepEqual(Object.keys(outcome.headers), [
+            'x-ratelimit-limit',
+            'x-ratelimit-remaining',
+            'x-ratelimit-reset',
+        ]);
     });
 
     test('counts down the remaining quota per client', () => {
@@ -110,11 +110,13 @@ describe('rate limiter: refusals', () => {
     });
 
     test('counts a forwarded address that is not an IP, such as a prototype key, as the socket peer', () => {
-        const { send, limits } = setup({ limits: {} });
+        const { send, limits } = setup();
         for (const ip of ['__proto__', 'constructor', 'prototype', 'toString', 'not an ip']) {
             assert.equal(send(ip, undefined, '198.51.100.9').passed, true, ip);
         }
-        assert.deepEqual(Object.keys(limits), ['198.51.100.9']);
+        assert.equal(limits.size, 1);
+        assert.equal(limits.used('198.51.100.9', START), 5);
+        assert.equal(limits.used('__proto__', START), 0);
         assert.equal(Object.keys(Object.prototype).length, 0);
     });
 
@@ -197,6 +199,19 @@ describe('rate limiter: refusals', () => {
     });
 });
 
+describe('rate limiter: global budget window', () => {
+    test('opens when the limiter is created, not on its first request', () => {
+        const { flood, send, at } = setup({ global: 0 });
+        at(START + 30_000);
+        assert.ok(flood((i) => `10.0.${i >> 8}.${i & 255}`, HOURLY).every((o) => o.passed));
+
+        at(START + SESSION_TTL - 1);
+        assert.equal(send('203.0.113.7').body.error, 'Global rate limit exceeded.');
+        at(START + SESSION_TTL + 1);
+        assert.equal(send('203.0.113.7').passed, true);
+    });
+});
+
 describe('rate limiter: refused requests do not use the global budget', () => {
     test('a client refused by the burst check leaves the budget to others', () => {
         const { flood, send } = setup({ burst: true, global: 0 });
@@ -222,7 +237,8 @@ describe('rate limiter: refused requests do not use the global budget', () => {
         const { flood, send, limits } = setup({ global: 0 });
         flood((i) => `10.0.${i >> 8}.${i & 255}`, HOURLY);
         assert.equal(send('203.0.113.7').status, 429);
-        assert.equal(Object.hasOwn(limits, '203.0.113.7'), false);
+        assert.equal(limits.used('203.0.113.7', START), 0);
+        assert.equal(limits.size, HOURLY);
     });
 });
 
@@ -238,14 +254,16 @@ describe('rate limiter: client keys', () => {
         const { send, limits } = setup();
         send('2001:db8::1');
         assert.equal(send('2001:0DB8:0000:0000:abcd::2').headers['x-ratelimit-remaining'], String(HOURLY - 2));
-        assert.deepEqual(Object.keys(limits), ['2001:db8:0:0::/64']);
+        assert.equal(limits.size, 1);
+        assert.equal(limits.used('2001:db8:0:0::/64', START), 2);
     });
 
     test('an IPv4-mapped IPv6 address shares the quota of its IPv4 form', () => {
         const { flood, send, limits } = setup({ burst: true });
         assert.ok(flood(() => '::ffff:198.51.100.7', BURST).every((o) => o.passed));
         assert.equal(send('198.51.100.7').status, 429);
-        assert.deepEqual(Object.keys(limits), ['198.51.100.7']);
+        assert.equal(limits.size, 1);
+        assert.equal(limits.used('198.51.100.7', START), BURST);
     });
 
     test('the /64s of one /48 share a network quota of four plan quotas', () => {
@@ -311,29 +329,167 @@ describe('rate limiter: client keys', () => {
     });
 });
 
-describe('rate limiter: sweep', () => {
-    test('drops clients only seen in a past hour and keeps the current one', () => {
-        const limits: IpLimits = { old: { '9': { '59': 3 } }, empty: {}, live: { '10': { '15': 1 } } };
-        sweep(limits, new Map(), START);
-        assert.deepEqual(Object.keys(limits), ['live']);
+describe('rate limiter: hourly quota', () => {
+    test('counts the requests a client was refused, so a larger plan later in the hour starts from them', () => {
+        const token = 'ratelimit-test-token';
+        plans.pro!.tokens.push(token);
+        try {
+            const { flood, send } = setup();
+            flood(() => '203.0.113.7', HOURLY + 5);
+
+            const upgraded = send('203.0.113.7', `Bearer ${token}`);
+            assert.equal(upgraded.passed, true);
+            assert.equal(upgraded.headers['x-ratelimit-limit'], String(plans.pro!.hourly));
+            assert.equal(upgraded.headers['x-ratelimit-remaining'], String(plans.pro!.hourly - (HOURLY + 6)));
+        } finally {
+            plans.pro!.tokens.pop();
+        }
     });
 
-    test('drops burst timestamps outside the window', () => {
-        const bursts = new Map([
-            ['stale', [START - RATE_LIMIT_WINDOW]],
-            ['mixed', [START - RATE_LIMIT_WINDOW, START - 1]],
-        ]);
-        sweep(Object.create(null), bursts, START);
-        assert.deepEqual([...bursts], [['mixed', [START - 1]]]);
+    test('counts a request the network refuses in the quota of its client', () => {
+        const { flood, send } = setup();
+        flood((i) => `2001:db8:0:${(i % 256).toString(16)}::1`, 4 * HOURLY);
+
+        const refused = send('2001:db8:0:ff00::1');
+        assert.equal(refused.status, 429);
+        assert.equal(refused.body.error, 'Too many requests from your network.');
+        assert.equal(refused.headers['x-ratelimit-remaining'], String(HOURLY - 1));
+        assert.equal(send('2001:db8:0:ff00::1').headers['x-ratelimit-remaining'], String(HOURLY - 2));
     });
 
-    test('drops network counters from a past hour', () => {
-        const hour = Math.floor(START / 3600000);
-        const networks = new Map([
-            ['2001:db8:1::/48', { hour: hour - 1, count: 5 }],
-            ['2001:db8:2::/48', { hour, count: 3 }],
-        ]);
-        sweep(Object.create(null), new Map(), START, networks);
-        assert.deepEqual([...networks.keys()], ['2001:db8:2::/48']);
+    test('forgets the clients of a past hour on the first request of the next one', () => {
+        const { send, at, limits } = setup();
+        send('203.0.113.7');
+        send('203.0.113.8');
+        assert.equal(limits.size, 2);
+
+        at(Date.UTC(2026, 0, 1, 11, 0, 1));
+        send('203.0.113.9');
+        assert.equal(limits.size, 1);
+    });
+
+    test('keeps the hour of the epoch, so the quota of a client ends on the full hour whatever its first request', () => {
+        const { send, at } = setup();
+        send('203.0.113.7');
+        at(Date.UTC(2026, 0, 1, 10, 59, 59, 999));
+        const last = send('203.0.113.7');
+        assert.equal(last.headers['x-ratelimit-reset'], String(Date.UTC(2026, 0, 1, 11) / 1000));
+        assert.equal(last.headers['x-ratelimit-remaining'], String(HOURLY - 2));
+
+        at(Date.UTC(2026, 0, 1, 11));
+        assert.equal(send('203.0.113.7').headers['x-ratelimit-remaining'], String(HOURLY - 1));
+    });
+});
+
+describe('rate limiter: plan of the request', () => {
+    const token = 'plan-test-token';
+    const bearer = `Bearer ${token}`;
+
+    /**
+     * Runs a test body with a bearer token that maps to the pro plan.
+     *
+     * @param body - Test body, run while the token is registered
+     */
+    function withPro(body: () => void): void {
+        plans.pro!.tokens.push(token);
+        try {
+            body();
+        } finally {
+            plans.pro!.tokens.pop();
+        }
+    }
+
+    test('burst: applies the burst size of the plan', () => {
+        withPro(() => {
+            const { send } = setup({ burst: true });
+            for (let i = 0; i < plans.pro!.burst; i++)
+                assert.equal(send('203.0.113.7', bearer).passed, true, String(i));
+            assert.equal(send('203.0.113.7', bearer).status, 429);
+        });
+    });
+
+    test('burst: keeps counting the requests it refuses, so hammering a client does not let it through again', () => {
+        const { flood, send, at } = setup({ burst: true });
+        assert.ok(flood(() => '203.0.113.7', BURST).every((o) => o.passed));
+
+        at(START + RATE_LIMIT_WINDOW / 2);
+        assert.ok(flood(() => '203.0.113.7', BURST).every((o) => o.status === 429));
+
+        at(START + RATE_LIMIT_WINDOW);
+        assert.equal(send('203.0.113.7').status, 429);
+        at(START + RATE_LIMIT_WINDOW * 1.5 + 1);
+        assert.equal(send('203.0.113.7').passed, true);
+    });
+
+    test('network: applies four times the hourly quota of the plan', () => {
+        withPro(() => {
+            const { send } = setup();
+            for (let i = 0; i < 4 * HOURLY + 100; i++) {
+                assert.equal(send(`2001:db8:0:${(i % 256).toString(16)}::1`, bearer).passed, true, String(i));
+            }
+        });
+    });
+
+    test('global: the budget never drops below the quota of the plan', () => {
+        withPro(() => {
+            const { send } = setup({ global: 10 });
+            for (let i = 0; i < plans.pro!.hourly; i++) {
+                assert.equal(send(`10.${i >> 16}.${(i >> 8) & 255}.${i & 255}`, bearer).passed, true, String(i));
+            }
+            assert.equal(send('203.0.113.7', bearer).body.error, 'Global rate limit exceeded.');
+        });
+    });
+});
+
+describe('rate limiter: housekeeping', () => {
+    test('sweeps the quota every session lifetime from an interval that does not keep the process alive', () => {
+        let tick: () => void = () => undefined;
+        let delay = 0;
+        let unref = false;
+        const timer = mock.method(globalThis, 'setInterval', ((callback: () => void, ms: number) => {
+            tick = callback;
+            delay = ms;
+            return {
+                unref() {
+                    unref = true;
+                    return this;
+                },
+            };
+        }) as unknown as typeof setInterval);
+
+        try {
+            const { send, at, limits } = setup();
+            send('203.0.113.7');
+            assert.equal(limits.size, 1);
+
+            at(START + 60_000);
+            tick();
+            assert.equal(limits.size, 1);
+
+            at(START + 2 * RATE_LIMIT_HOUR);
+            tick();
+            assert.equal(limits.size, 0);
+            assert.equal(delay, SESSION_TTL);
+            assert.equal(unref, true);
+        } finally {
+            timer.mock.restore();
+        }
+    });
+});
+
+describe('rate limiter: production quota', () => {
+    test('counts the requests it refuses, as the hourly quota of the instance is shared with /health', () => {
+        const key = 'production-quota-test';
+        ipLimits.check(key, START, 1);
+        assert.equal(ipLimits.check(key, START, 1).ok, false);
+        assert.equal(ipLimits.check(key, START, 1).ok, false);
+        assert.equal(ipLimits.used(key, START), 3);
+    });
+
+    test('forgets a client on the full hour', () => {
+        const key = 'production-window-test';
+        ipLimits.check(key, START, 10);
+        assert.equal(ipLimits.used(key, Date.UTC(2026, 0, 1, 10, 59, 59)), 1);
+        assert.equal(ipLimits.used(key, Date.UTC(2026, 0, 1, 11)), 0);
     });
 });
