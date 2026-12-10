@@ -9,6 +9,7 @@ import type { QRCodeOptions, QRCodeResult } from '../modules/v4/qrcode.js';
 import type { CaptchaChallenge } from '../modules/v5/captcha.js';
 import type { BadgeOptions, BadgeResult } from '../modules/v6/badge.js';
 import { chatStorage } from '../storage/index.js';
+import { refuse } from '../utils/errors.js';
 import { since } from '../utils/helpers.js';
 import { error } from '../utils/response.js';
 
@@ -89,7 +90,7 @@ router.get('/:version/avatar', (req: Request, res: Response) => {
         });
         res.type(contentType).send(body);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -142,7 +143,7 @@ router.get('/:version/badge', (req: Request, res: Response) => {
             .type(contentType)
             .send(body);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -176,7 +177,7 @@ router.get('/:version/barcode', (req: Request, res: Response) => {
         });
         res.type(contentType).send(body);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -223,7 +224,7 @@ router.get('/:version/captcha', (req: Request, res: Response) => {
         res.set('X-Captcha-Text', result.text);
         res.type('png').send(result.body);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -239,7 +240,7 @@ router.get('/:version/chat', (req: Request, res: Response) => {
         });
         res.jsonResponse(messages);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -304,7 +305,7 @@ router.get('/:version/placeholder', (req: Request, res: Response) => {
         const result = placeholder(type as string, req.query as Record<string, string | undefined>);
         res.type(result.contentType).send(result.body);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -338,7 +339,7 @@ router.get('/:version/qrcode', async (req: Request, res: Response) => {
             res.type(result.contentType).send(result.body);
         }
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 

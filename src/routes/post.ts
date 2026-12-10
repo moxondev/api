@@ -4,6 +4,7 @@ import type { CaptchaVerification } from '../modules/v5/captcha.js';
 import { challengeStorage, chatStorage, ticTacToeStorage } from '../storage/index.js';
 import type { ChallengeStorage } from '../types/storage.js';
 import type { ChallengeVerification } from '../utils/challenge.js';
+import { refuse } from '../utils/errors.js';
 import { since } from '../utils/helpers.js';
 import { error } from '../utils/response.js';
 
@@ -41,7 +42,7 @@ router.post('/:version/captcha', (req: Request, res: Response) => {
     try {
         res.jsonResponse(verifyFn(token, answer, challengeStorage, min));
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -70,7 +71,7 @@ router.post('/:version/chart', (req: Request, res: Response) => {
             res.type(output.contentType).send(output.body as string);
         }
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -102,7 +103,7 @@ router.post('/:version/chat', (req: Request, res: Response) => {
         });
         res.jsonResponse(result);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -131,7 +132,7 @@ router.post('/:version/chat/clear', (req: Request, res: Response) => {
     try {
         res.jsonResponse(req.module.chat('clear', { username, token, session, storage: chatStorage }));
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -156,7 +157,7 @@ router.post('/:version/chat/private', (req: Request, res: Response) => {
         });
         res.jsonResponse(messages);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -185,7 +186,7 @@ router.post('/:version/pow', (req: Request, res: Response) => {
     try {
         res.jsonResponse(verifyFn(token, String(nonce), challengeStorage));
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -225,7 +226,7 @@ router.post('/:version/tic-tac-toe', (req: Request, res: Response) => {
         });
         res.jsonResponse(result);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -248,7 +249,7 @@ router.post('/:version/tic-tac-toe/fetch', (req: Request, res: Response) => {
         });
         res.jsonResponse(result);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -277,7 +278,7 @@ router.post('/:version/tic-tac-toe/forfeit', (req: Request, res: Response) => {
     try {
         res.jsonResponse(req.module.tic_tac_toe('forfeit', { username, session, game, storage: ticTacToeStorage }));
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -289,7 +290,7 @@ router.post('/:version/tic-tac-toe/list', (req: Request, res: Response) => {
         });
         res.jsonResponse(result);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -322,7 +323,7 @@ router.post('/:version/tic-tac-toe/play', (req: Request, res: Response) => {
     try {
         res.jsonResponse(req.module.tic_tac_toe('play', { username, move, session, game, storage: ticTacToeStorage }));
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 

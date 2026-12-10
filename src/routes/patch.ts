@@ -1,6 +1,7 @@
 import { type Request, type Response, Router } from 'express';
 
 import { ticTacToeStorage } from '../storage/index.js';
+import { refuse } from '../utils/errors.js';
 import { since } from '../utils/helpers.js';
 import { error } from '../utils/response.js';
 
@@ -39,7 +40,7 @@ router.patch('/:version/tic-tac-toe/:game', (req: Request, res: Response) => {
         });
         res.jsonResponse(result);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 

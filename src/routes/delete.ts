@@ -1,6 +1,7 @@
 import { type Request, type Response, Router } from 'express';
 
 import { chatStorage, ticTacToeStorage } from '../storage/index.js';
+import { refuse } from '../utils/errors.js';
 import { since } from '../utils/helpers.js';
 import { error } from '../utils/response.js';
 
@@ -34,7 +35,7 @@ router.delete('/:version/chat/:token', (req: Request, res: Response) => {
         });
         res.jsonResponse(result);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
@@ -66,7 +67,7 @@ router.delete('/:version/tic-tac-toe/:game', (req: Request, res: Response) => {
         });
         res.jsonResponse(result);
     } catch (err) {
-        error(res, 400, (err as Error).message);
+        refuse(res, err, req);
     }
 });
 
