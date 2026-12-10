@@ -10,7 +10,7 @@ export function versionCheckMiddleware(req: Request, res: Response, next: NextFu
     req.version = version;
     req.latest = latest;
 
-    if (!versions[version]) {
+    if (!Object.hasOwn(versions, version)) {
         error(res, 404, `Invalid API version (${version}).`);
         return;
     }
