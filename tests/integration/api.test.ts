@@ -792,6 +792,75 @@ describe('Allow header on 405', () => {
     });
 });
 
+describe('405 matrix on POST-only endpoints', () => {
+    const everywhere = ['chat/private', 'hash', 'tic-tac-toe', 'tic-tac-toe/fetch', 'tic-tac-toe/list', 'token'];
+    const since5 = ['asymmetric', 'chart', 'csv', 'diff', 'jwt', 'matrix', 'otp', 'read', 'symmetric'];
+    const expected: Record<string, { allowed: string[]; missing: string[] }> = {
+        v4: {
+            allowed: [...everywhere, 'hyperplanning'],
+            missing: [...since5],
+        },
+        v5: {
+            allowed: [...everywhere, ...since5, 'hyperplanning'],
+            missing: [],
+        },
+        v6: {
+            allowed: [...everywhere, ...since5, 'levenshtein'],
+            missing: ['hyperplanning'],
+        },
+    };
+
+    for (const [version, { allowed, missing }] of Object.entries(expected)) {
+        test(`${version}: a GET on a POST-only endpoint answers 405 with Allow`, async () => {
+            for (const name of allowed) {
+                const res = await fetch(`${baseUrl}/${version}/${name}`);
+                const label = `${version}/${name}`;
+                assert.equal(res.status, 405, label);
+                assert.equal(res.headers.get('allow'), 'POST, OPTIONS', label);
+                assert.deepEqual(
+                    await res.json(),
+                    {
+                        message: 'Method Not Allowed',
+                        error: 'This endpoint only supports POST requests.',
+                        status: 405,
+                    },
+                    label,
+                );
+            }
+        });
+
+        test(`${version}: a GET on a POST-only endpoint absent from the version answers 404 without Allow`, async () => {
+            for (const name of missing) {
+                const res = await fetch(`${baseUrl}/${version}/${name}`);
+                const label = `${version}/${name}`;
+                assert.equal(res.status, 404, label);
+                assert.equal(res.headers.get('allow'), null, label);
+                assert.deepEqual(
+                    await res.json(),
+                    {
+                        message: 'Not Found',
+                        error: `Endpoint not available in ${version}.`,
+                        status: 404,
+                    },
+                    label,
+                );
+            }
+        });
+    }
+
+    test('the tic-tac-toe sub-routes that never had a GET answer 404', async () => {
+        for (const version of ['v4', 'v5', 'v6']) {
+            for (const name of ['tic-tac-toe/play', 'tic-tac-toe/forfeit']) {
+                const res = await fetch(`${baseUrl}/${version}/${name}`);
+                assert.equal(res.status, 404, `${version}/${name}`);
+                assert.equal(res.headers.get('allow'), null, `${version}/${name}`);
+                const body = (await res.json()) as Record<string, unknown>;
+                assert.equal(body.error, `Endpoint '/${version}/${name}' does not exist.`);
+            }
+        }
+    });
+});
+
 describe('Payload size limit', () => {
     test('body > 10kb returns 413', async () => {
         const res = await fetch(`${baseUrl}/v4/hash`, {
