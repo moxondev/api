@@ -19,6 +19,7 @@ const __dirname = dirname(__filename);
  */
 export function setupCors(app: Express): void {
     app.set('trust proxy', env.TRUSTED_PROXIES ?? 1);
+    app.disable('x-powered-by');
     if (!env.TRUSTED_PROXIES && process.env.NODE_ENV !== 'test') {
         console.warn(
             'TRUSTED_PROXIES is unset: client addresses are read assuming exactly one reverse proxy in front of the API.',
