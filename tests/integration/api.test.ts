@@ -753,6 +753,13 @@ describe('Security headers', () => {
         assert.equal(res.headers.get('x-frame-options'), 'DENY');
     });
 
+    test('does not advertise the framework in X-Powered-By', async () => {
+        for (const path of ['/v4/color', '/v6/color', '/v6/missing']) {
+            const res = await fetch(`${baseUrl}${path}`);
+            assert.equal(res.headers.get('x-powered-by'), null, path);
+        }
+    });
+
     test('asks the search engines not to index a response, an error included', async () => {
         for (const path of ['/v6/color', '/v6/missing', '/robots.txt']) {
             const res = await fetch(`${baseUrl}${path}`);
