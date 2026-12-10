@@ -803,6 +803,62 @@ describe('Payload size limit', () => {
     });
 });
 
+describe('Body-parser errors through the error handler', () => {
+    const post = (body: string, headers: Record<string, string>, path = '/v6/hash'): Promise<Response> =>
+        fetch(`${baseUrl}${path}`, { method: 'POST', headers, body });
+
+    test('a malformed JSON body answers 400 with the parser message', async () => {
+        const res = await post('{bad', { 'Content-Type': 'application/json' });
+        assert.equal(res.status, 400);
+        const body = (await res.json()) as Record<string, unknown>;
+        assert.equal(body.message, 'Bad Request');
+        assert.equal(body.status, 400);
+        assert.match(String(body.error), /JSON/);
+        assert.deepEqual(Object.keys(body), ['message', 'error', 'status']);
+    });
+
+    test('a JSON body over 10 KB answers 413 with the parser message', async () => {
+        const res = await post(JSON.stringify({ text: 'a'.repeat(20_000) }), { 'Content-Type': 'application/json' });
+        assert.equal(res.status, 413);
+        assert.deepEqual(await res.json(), {
+            message: 'Payload Too Large',
+            error: 'request entity too large',
+            status: 413,
+        });
+    });
+
+    test('a URL-encoded body over 10 KB answers 413 as well', async () => {
+        const res = await post(`text=${'a'.repeat(20_000)}`, { 'Content-Type': 'application/x-www-form-urlencoded' });
+        assert.equal(res.status, 413);
+        const body = (await res.json()) as Record<string, unknown>;
+        assert.equal(body.message, 'Payload Too Large');
+        assert.equal(body.error, 'request entity too large');
+    });
+
+    test('an unsupported charset answers 415 under the generic title', async () => {
+        const res = await post('{}', { 'Content-Type': 'application/json; charset=koi8-r' });
+        assert.equal(res.status, 415);
+        const body = (await res.json()) as Record<string, unknown>;
+        assert.equal(body.message, 'Error');
+        assert.equal(body.status, 415);
+        assert.equal(body.error, 'unsupported charset "KOI8-R"');
+    });
+
+    test('an unsupported content encoding answers 415 under the generic title', async () => {
+        const res = await post('{}', { 'Content-Type': 'application/json', 'Content-Encoding': 'compress' });
+        assert.equal(res.status, 415);
+        const body = (await res.json()) as Record<string, unknown>;
+        assert.equal(body.message, 'Error');
+        assert.equal(body.status, 415);
+        assert.equal(body.error, 'unsupported content encoding "compress"');
+    });
+
+    test('the answer keeps the JSON content type', async () => {
+        const res = await post('{bad', { 'Content-Type': 'application/json' });
+        assert.match(res.headers.get('content-type') ?? '', /^application\/json/);
+    });
+});
+
 describe('GET /v4/headers', () => {
     test('returns headers object with count, ip, method, url', async () => {
         const { status, body } = await getJson('/v4/headers');
