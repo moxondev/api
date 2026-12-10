@@ -37,7 +37,7 @@ export function build(endpoints: Endpoint[]): Router {
 
         router[endpoint.method](`/:version${endpoint.path}`, (req: Request, res: Response) => {
             if (!served(req)) {
-                error(res, 404, `Endpoint not available in ${req.version}.`);
+                error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
                 return;
             }
 
@@ -47,7 +47,7 @@ export function build(endpoints: Endpoint[]): Router {
             for (const [name, param] of Object.entries(endpoint.params)) {
                 const value = source[name];
                 if (missing(value, param.required)) {
-                    error(res, 400, param.missing ?? `Please provide a ${name}`);
+                    error(res, 400, param.missing ?? `Please provide a ${name}`, 'missing_parameter');
                     return;
                 }
                 values[name] = value;

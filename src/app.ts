@@ -57,7 +57,7 @@ app.get('/:version/levenshtein', (req: Request, res: Response, next: NextFunctio
         return;
     }
     res.setHeader('Allow', 'POST, OPTIONS');
-    error(res, 405, 'This endpoint only supports POST requests.');
+    error(res, 405, 'This endpoint only supports POST requests.', 'method_not_allowed');
 });
 
 // Versioned routes, declared endpoints first
@@ -69,7 +69,7 @@ app.use(deleteRoutes);
 
 // JSON 404 fallback
 app.use((req: Request, res: Response) => {
-    error(res, 404, `Endpoint '${req.path}' does not exist.`);
+    error(res, 404, `Endpoint '${req.path}' does not exist.`, 'endpoint_not_found');
 });
 
 // Error handling (after routes)
