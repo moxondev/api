@@ -2008,6 +2008,85 @@ describe('GET /v6/badge', () => {
     });
 });
 
+describe('GET /v6/contrast', () => {
+    test('answers the ratio and the levels of two colors', async () => {
+        const { status, body } = await getJson('/v6/contrast?fg=%23767676&bg=%23ffffff');
+        assert.equal(status, 200);
+        assert.deepEqual(body, {
+            fg: '#767676',
+            bg: '#ffffff',
+            ratio: 4.54,
+            aa: { normal: true, large: true },
+            aaa: { normal: false, large: true },
+            ui: true,
+        });
+    });
+
+    test('truncates the ratio and tests the thresholds on the exact value', async () => {
+        const red = await getJson('/v6/contrast?fg=%23ff0000&bg=%23ffffff');
+        assert.equal(red.body.ratio, 3.99);
+        const light = await getJson('/v6/contrast?fg=%23777777&bg=%23ffffff');
+        assert.equal(light.body.ratio, 4.47);
+        assert.deepEqual(light.body.aa, { normal: false, large: true });
+        const edge = await getJson('/v6/contrast?fg=%23959595&bg=%23ffffff');
+        assert.equal(edge.body.ratio, 2.99);
+        assert.equal(edge.body.ui, false);
+    });
+
+    test('accepts the colors without #, as /color does', async () => {
+        const { body } = await getJson('/v6/contrast?fg=000000&bg=FFFFFF');
+        assert.equal(body.fg, '#000000');
+        assert.equal(body.bg, '#ffffff');
+        assert.equal(body.ratio, 21);
+    });
+
+    const failures: [string, string, string][] = [
+        ['a missing fg', '/v6/contrast?bg=%23ffffff', 'Please provide a foreground color (?fg=#767676)'],
+        ['a missing bg', '/v6/contrast?fg=%23767676', 'Please provide a background color (&bg=#ffffff)'],
+        ['no parameter', '/v6/contrast', 'Please provide a foreground color (?fg=#767676)'],
+    ];
+    for (const [name, path, message] of failures) {
+        test(`${name} returns 400`, async () => {
+            const { status, body } = await getJson(path);
+            assert.equal(status, 400);
+            assert.equal(body.message, 'Bad Request');
+            assert.equal(body.error, message);
+            assert.equal(body.code, 'missing_parameter');
+        });
+    }
+
+    test('refuses three digit and malformed colors with the message of /color', async () => {
+        for (const query of ['fg=%23fff&bg=%23000000', 'fg=%23000000&bg=%23fff', 'fg=zzzzzz&bg=%23000000']) {
+            const { status, body } = await getJson(`/v6/contrast?${query}`);
+            assert.equal(status, 400, query);
+            assert.equal(body.error, 'Invalid HEX color (use #RRGGBB)', query);
+            assert.equal(body.code, 'invalid_parameter', query);
+        }
+        const color = await getJson('/v6/color?hex=%23fff');
+        assert.equal(color.body.error, 'Invalid HEX color (use #RRGGBB)');
+    });
+
+    test('is not available in v4 and v5', async () => {
+        for (const version of ['v4', 'v5']) {
+            const { status, body } = await getJson(`/${version}/contrast?fg=%23767676&bg=%23ffffff`);
+            assert.equal(status, 404);
+            assert.equal(body.message, 'Not Found');
+            assert.equal(body.error, `Endpoint not available in ${version}.`);
+            assert.equal(body.status, 404);
+            assert.equal('code' in body, false);
+        }
+    });
+
+    test('is listed in v6 only', async () => {
+        const v6 = (await getJson('/v6')).body.endpoints as Record<string, Record<string, string>>;
+        assert.equal(v6.get!.contrast, '/v6/contrast?fg={hex}&bg={hex}');
+        const v5 = (await getJson('/v5')).body.endpoints as Record<string, Record<string, string>>;
+        assert.equal('contrast' in v5.get!, false);
+        const v4 = (await getJson('/v4')).body.endpoints as Record<string, Record<string, string>>;
+        assert.equal('contrast' in v4.get!, false);
+    });
+});
+
 describe('GET /v4/avatar', () => {
     test('returns PNG by default', async () => {
         const res = await fetch(`${baseUrl}/v4/avatar?seed=test`);
