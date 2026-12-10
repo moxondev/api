@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 /**
- * Applies the proxy setting, the security and indexing headers, CORS and the robots.txt route.
+ * Applies the proxy setting, the security and indexing headers, CORS, the robots.txt route and the favicon stub.
  *
  * The security headers and X-Robots-Tag come first so that every response carries them,
  * preflights and errors included. Body parsing is mounted separately by
@@ -49,6 +49,12 @@ export function setupCors(app: Express): void {
     );
 
     app.use('/robots.txt', express.static(join(__dirname, '..', '..', 'robots.txt')));
+
+    // Outside the limiter, so a browser asking on every visit costs no quota
+    app.get('/favicon.ico', (_req, res) => {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+        res.status(204).end();
+    });
 }
 
 /**
