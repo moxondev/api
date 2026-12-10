@@ -30,7 +30,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid algorithm (?method={algorithm})",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -64,7 +64,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid algorithm (?method={algorithm})",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -34427,7 +34427,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid type (?type={luhn|iban|email})",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -34461,7 +34461,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid type (?type={luhn|iban|email})",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -34495,7 +34495,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid type (?type={luhn|iban|email})",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -72946,7 +72946,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -72980,7 +72980,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -73116,7 +73116,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -73184,7 +73184,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -73297,7 +73297,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -73331,7 +73331,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -73365,7 +73365,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -73399,7 +73399,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -74147,7 +74147,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -74181,7 +74181,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
@@ -74249,7 +74249,7 @@
             "message": "Bad Request",
             "error": "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
             "status": 400,
-            "code": "invalid_parameter"
+            "code": "missing_parameter"
         }
     },
     {
