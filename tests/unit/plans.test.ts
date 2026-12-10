@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { envLimit } from '../../src/config/env.js';
 import { globalLimit, type Plan, plans, validatePlans } from '../../src/config/plans.js';
 import { RATE_LIMIT_NETWORK_FACTOR } from '../../src/constants.js';
 
@@ -107,6 +108,26 @@ describe('startup', () => {
         assert.equal(status, 0, stderr);
     });
 
+    for (const variable of ['DEFAULT_LIMIT', 'GLOBAL_LIMIT', 'PRO_BURST']) {
+        for (const value of ['2k', 'abc', '1.5e3']) {
+            test(`stops on ${variable}=${value} with the name of the variable`, () => {
+                const { status, stderr } = run({ [variable]: value });
+                assert.notEqual(status, 0);
+                assert.match(stderr, new RegExp(`${variable} must be an integer made of digits only`));
+            });
+        }
+    }
+
+    test('starts with a blank limit, which falls back to the default', () => {
+        const { status, stderr } = run({ DEFAULT_LIMIT: '  ' });
+        assert.equal(status, 0, stderr);
+    });
+
+    test('starts with a spaced limit', () => {
+        const { status, stderr } = run({ DEFAULT_LIMIT: ' 2500 ' });
+        assert.equal(status, 0, stderr);
+    });
+
     for (const variable of ['DEFAULT_LIMIT', 'ADVANCED_LIMIT', 'PRO_BURST', 'BUSINESS_BURST']) {
         test(`stops on ${variable}=0 with the name of the variable`, () => {
             const { status, stderr } = run({ [variable]: '0' });
@@ -114,4 +135,38 @@ describe('startup', () => {
             assert.match(stderr, new RegExp(`${variable} must be an integer`));
         });
     }
+});
+
+describe('envLimit', () => {
+    const KEY = 'MOXON_TEST_LIMIT';
+    const read = (value: string | undefined): number => {
+        if (value === undefined) delete process.env[KEY];
+        else process.env[KEY] = value;
+        try {
+            return envLimit(KEY, 42);
+        } finally {
+            delete process.env[KEY];
+        }
+    };
+
+    test('reads whole numbers, ignoring the spaces around them', () => {
+        assert.equal(read('2000'), 2000);
+        assert.equal(read('  75 '), 75);
+        assert.equal(read('007'), 7);
+        assert.equal(read('0'), 0);
+    });
+
+    test('gives the fallback when the variable is unset, empty, blank or left as undefined', () => {
+        for (const value of [undefined, '', '   ', 'undefined']) assert.equal(read(value), 42, String(value));
+    });
+
+    test('rejects a value that is not made of digits only, naming the variable', () => {
+        for (const value of ['2k', 'abc', '1.5e3', '1.5', '-1', '+5', '0x10', '1e3', '1 000', 'Infinity']) {
+            assert.throws(
+                () => read(value),
+                { name: 'RangeError', message: `${KEY} must be an integer made of digits only, got "${value}".` },
+                value,
+            );
+        }
+    });
 });
