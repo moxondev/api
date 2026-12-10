@@ -623,7 +623,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -656,7 +657,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -689,7 +691,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -722,7 +725,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -755,7 +759,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -788,7 +793,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -821,7 +827,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -854,7 +861,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -887,7 +895,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -920,7 +929,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encoding must be one of: hex, base64",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1151,7 +1161,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1184,7 +1195,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1217,7 +1229,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1250,7 +1263,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1283,7 +1297,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1316,7 +1331,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (123)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1349,7 +1365,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type boolean (true)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1382,7 +1399,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1415,7 +1433,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1448,7 +1467,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1481,7 +1501,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid hash algorithm (&method={algorithm})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1514,7 +1535,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid hash algorithm (&method={algorithm})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1547,7 +1569,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid hash algorithm (&method={algorithm})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1580,7 +1603,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid hash algorithm (&method={algorithm})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1619,7 +1643,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1658,7 +1683,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1697,7 +1723,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1736,7 +1763,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1775,7 +1803,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1814,7 +1843,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1853,7 +1883,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1892,7 +1923,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1931,7 +1963,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1964,7 +1997,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1997,7 +2031,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -2069,7 +2104,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2102,7 +2138,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -2135,7 +2172,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -2174,7 +2212,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -2213,7 +2252,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -2252,7 +2292,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -2291,7 +2332,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -2324,7 +2366,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -2357,7 +2400,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -2423,7 +2467,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -2456,7 +2501,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -2588,7 +2634,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/hash/extra' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -2621,7 +2668,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -2654,7 +2702,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -2687,7 +2736,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -2720,7 +2770,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -2786,7 +2837,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -3053,7 +3105,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3086,7 +3139,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3119,7 +3173,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3152,7 +3207,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3185,7 +3241,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3218,7 +3275,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3251,7 +3309,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3284,7 +3343,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3317,7 +3377,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3350,7 +3411,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3383,7 +3445,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3416,7 +3479,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3449,7 +3513,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3482,7 +3547,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3515,7 +3581,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Modulus length must be 2048 or 4096",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3548,7 +3615,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: rsa-oaep-sha256, rsa-oaep-sha1",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3581,7 +3649,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: rsa-oaep-sha256, rsa-oaep-sha1",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3614,7 +3683,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -3647,7 +3717,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -3680,7 +3751,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -3713,7 +3785,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -3746,7 +3819,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -3779,7 +3853,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -3812,7 +3887,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3845,7 +3921,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3878,7 +3955,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3911,7 +3989,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3944,7 +4023,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3977,7 +4057,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4010,7 +4091,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4043,7 +4125,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"keygen\", \"encrypt\", or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4076,7 +4159,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -4109,7 +4193,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -4142,7 +4227,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -4434,7 +4520,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text exceeds maximum length for this key size and algorithm (190 bytes)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4504,7 +4591,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text exceeds maximum length for this key size and algorithm (214 bytes)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4574,7 +4662,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text exceeds maximum length for this key size and algorithm (446 bytes)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4607,7 +4696,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text exceeds maximum length for this key size and algorithm (190 bytes)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4677,7 +4767,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4710,7 +4801,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4743,7 +4835,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4776,7 +4869,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4809,7 +4903,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4842,7 +4937,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"string\" argument must be of type string or an instance of Buffer or ArrayBuffer. Received type number (123)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4875,7 +4971,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"string\" argument must be of type string or an instance of Buffer or ArrayBuffer. Received type boolean (true)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4908,7 +5005,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"string\" argument must be of type string or an instance of Buffer or ArrayBuffer. Received an instance of Array",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4941,7 +5039,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"string\" argument must be of type string or an instance of Buffer or ArrayBuffer. Received an instance of Object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5011,7 +5110,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Public key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5044,7 +5144,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Public key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5077,7 +5178,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Public key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5110,7 +5212,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Public key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5143,7 +5246,8 @@
         "body": {
             "message": "Bad Request",
             "error": "options.publicKey.startsWith is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5176,7 +5280,8 @@
         "body": {
             "message": "Bad Request",
             "error": "options.publicKey.startsWith is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5209,7 +5314,8 @@
         "body": {
             "message": "Bad Request",
             "error": "options.publicKey.startsWith is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5242,7 +5348,8 @@
         "body": {
             "message": "Bad Request",
             "error": "options.publicKey.startsWith is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5275,7 +5382,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5308,7 +5416,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5341,7 +5450,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5374,7 +5484,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5407,7 +5518,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5514,7 +5626,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5547,7 +5660,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5580,7 +5694,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encryption failed: invalid key or data too large",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5613,7 +5728,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: rsa-oaep-sha256, rsa-oaep-sha1",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5646,7 +5762,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: rsa-oaep-sha256, rsa-oaep-sha1",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5679,7 +5796,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: rsa-oaep-sha256, rsa-oaep-sha1",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5749,7 +5867,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: rsa-oaep-sha256, rsa-oaep-sha1",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6062,7 +6181,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6194,7 +6314,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6227,7 +6348,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6260,7 +6382,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6293,7 +6416,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6326,7 +6450,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6359,7 +6484,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6392,7 +6518,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6425,7 +6552,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encrypted data is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6458,7 +6586,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encrypted data is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6491,7 +6620,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encrypted data is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6524,7 +6654,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Encrypted data is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6557,7 +6688,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6590,7 +6722,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6623,7 +6756,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6656,7 +6790,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6689,7 +6824,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Private key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6722,7 +6858,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Private key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6755,7 +6892,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Private key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6788,7 +6926,8 @@
         "body": {
             "message": "Bad Request",
             "error": "options.privateKey.startsWith is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6821,7 +6960,8 @@
         "body": {
             "message": "Bad Request",
             "error": "options.privateKey.startsWith is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6854,7 +6994,8 @@
         "body": {
             "message": "Bad Request",
             "error": "options.privateKey.startsWith is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6887,7 +7028,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid private key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6920,7 +7062,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6953,7 +7096,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid private key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6986,7 +7130,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid private key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7019,7 +7164,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid private key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7052,7 +7198,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: rsa-oaep-sha256, rsa-oaep-sha1",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7118,7 +7265,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7151,7 +7299,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Private key is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7184,7 +7333,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -7217,7 +7367,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -7250,7 +7401,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7283,7 +7435,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid public key format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7316,7 +7469,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -7355,7 +7509,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -7388,7 +7543,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=keygen|encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -8837,7 +8993,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Token cannot exceed 8192 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8870,7 +9027,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT format. Expected 3 parts separated by \".\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8903,7 +9061,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Token cannot exceed 8192 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8936,7 +9095,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT format. Expected 3 parts separated by \".\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8969,7 +9129,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT format. Expected 3 parts separated by \".\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9002,7 +9163,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT format. Expected 3 parts separated by \".\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9035,7 +9197,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9068,7 +9231,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9101,7 +9265,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9134,7 +9299,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT payload: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9167,7 +9333,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9200,7 +9367,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9233,7 +9401,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9266,7 +9435,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9299,7 +9469,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9332,7 +9503,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9365,7 +9537,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9398,7 +9571,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT payload: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9431,7 +9605,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT payload: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9464,7 +9639,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT payload: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9497,7 +9673,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT payload: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9530,7 +9707,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT payload: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9563,7 +9741,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT payload: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9596,7 +9775,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9629,7 +9809,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT format. Expected 3 parts separated by \".\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9756,7 +9937,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9789,7 +9971,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9822,7 +10005,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid JWT header: not a valid base64url-encoded JSON object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9855,7 +10039,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -9888,7 +10073,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -9921,7 +10107,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -9954,7 +10141,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -9987,7 +10175,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -10020,7 +10209,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -10053,7 +10243,8 @@
         "body": {
             "message": "Bad Request",
             "error": "token.split is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10086,7 +10277,8 @@
         "body": {
             "message": "Bad Request",
             "error": "token.split is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10119,7 +10311,8 @@
         "body": {
             "message": "Bad Request",
             "error": "token.split is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10152,7 +10345,8 @@
         "body": {
             "message": "Bad Request",
             "error": "token.split is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10185,7 +10379,8 @@
         "body": {
             "message": "Bad Request",
             "error": "token.split is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10218,7 +10413,8 @@
         "body": {
             "message": "Bad Request",
             "error": "token.split is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10298,7 +10494,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -10384,7 +10581,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -10417,7 +10615,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -10450,7 +10649,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -10483,7 +10683,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -10516,7 +10717,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -10643,7 +10845,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -11183,7 +11386,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11216,7 +11420,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11249,7 +11454,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Period must be 15, 30, or 60",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11519,7 +11725,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The value of \"value\" is out of range. It must be >= 0n and < 2n ** 64n. Received 100_000_000_000_000_000_000n",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11552,7 +11759,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The value of \"value\" is out of range. It must be >= 0n and < 2n ** 64n. Received 18_446_744_073_709_551_616n",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11651,7 +11859,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11684,7 +11893,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11750,7 +11960,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11981,7 +12192,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12014,7 +12226,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12542,7 +12755,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12608,7 +12822,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12641,7 +12856,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12674,7 +12890,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12740,7 +12957,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12773,7 +12991,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12806,7 +13025,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Period must be 15, 30, or 60",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12839,7 +13059,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Period must be 15, 30, or 60",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12872,7 +13093,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Period must be 15, 30, or 60",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12905,7 +13127,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Period must be 15, 30, or 60",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12938,7 +13161,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Period must be 15, 30, or 60",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12971,7 +13195,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13004,7 +13229,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13037,7 +13263,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13103,7 +13330,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13136,7 +13364,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13169,7 +13398,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13268,7 +13498,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13301,7 +13532,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13334,7 +13566,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13367,7 +13600,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13400,7 +13634,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13433,7 +13668,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13598,7 +13834,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Secret is required for generate/verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13631,7 +13868,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Secret is required for generate/verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13664,7 +13902,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Secret is required for generate/verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13697,7 +13936,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Secret is required for generate/verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13730,7 +13970,8 @@
         "body": {
             "message": "Bad Request",
             "error": "encoded.replace is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13763,7 +14004,8 @@
         "body": {
             "message": "Bad Request",
             "error": "encoded.replace is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13796,7 +14038,8 @@
         "body": {
             "message": "Bad Request",
             "error": "encoded.replace is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13829,7 +14072,8 @@
         "body": {
             "message": "Bad Request",
             "error": "encoded.replace is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13862,7 +14106,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13895,7 +14140,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13928,7 +14174,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14335,7 +14582,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (562647)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14399,7 +14647,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14432,7 +14681,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type boolean (true)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14465,7 +14715,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Code is required for verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14498,7 +14749,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Code is required for verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14531,7 +14783,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Code is required for verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14564,7 +14817,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Code is required for verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14597,7 +14851,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Code is required for verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14909,7 +15164,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14942,7 +15198,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Counter must be a non-negative integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15223,7 +15480,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid base32 character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15256,7 +15514,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Secret is required for generate/verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15289,7 +15548,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Secret is required for generate/verify",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15322,7 +15582,8 @@
         "body": {
             "message": "Bad Request",
             "error": "encoded.replace is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15355,7 +15616,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Algorithm must be one of: sha1, sha256, sha512",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15388,7 +15650,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Digits must be 6 or 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15421,7 +15684,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Period must be 15, 30, or 60",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15516,7 +15780,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15549,7 +15814,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15582,7 +15848,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15615,7 +15882,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15648,7 +15916,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15681,7 +15950,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15714,7 +15984,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15747,7 +16018,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15780,7 +16052,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15813,7 +16086,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15846,7 +16120,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15879,7 +16154,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15912,7 +16188,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15945,7 +16222,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15978,7 +16256,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"secret\", \"generate\", or \"verify\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16011,7 +16290,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -16050,7 +16330,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -16083,7 +16364,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=secret|generate|verify)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -16116,7 +16398,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -16149,7 +16432,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -16248,7 +16532,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -16434,7 +16719,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16518,7 +16804,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16602,7 +16889,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16635,7 +16923,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16668,7 +16957,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16701,7 +16991,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16734,7 +17025,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16767,7 +17059,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16851,7 +17144,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16935,7 +17229,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17019,7 +17314,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17052,7 +17348,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17238,7 +17535,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17271,7 +17569,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17355,7 +17654,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17883,7 +18183,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17916,7 +18217,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17949,7 +18251,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17982,7 +18285,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18015,7 +18319,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18048,7 +18353,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18081,7 +18387,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18114,7 +18421,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18198,7 +18506,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20145,7 +20454,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20178,7 +20488,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20952,7 +21263,8 @@
         "body": {
             "message": "Bad Request",
             "error": "At least one character set must be enabled",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20985,7 +21297,8 @@
         "body": {
             "message": "Bad Request",
             "error": "At least one character set must be enabled",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21834,7 +22147,8 @@
         "body": {
             "message": "Bad Request",
             "error": "At least one character set must be enabled",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21867,7 +22181,8 @@
         "body": {
             "message": "Bad Request",
             "error": "At least one character set must be enabled",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -22740,7 +23055,8 @@
         "body": {
             "message": "Bad Request",
             "error": "At least one character set must be enabled",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -22773,7 +23089,8 @@
         "body": {
             "message": "Bad Request",
             "error": "At least one character set must be enabled",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23838,7 +24155,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23871,7 +24189,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23904,7 +24223,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24105,7 +24425,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24360,7 +24681,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24462,7 +24784,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24702,7 +25025,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24735,7 +25059,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24768,7 +25093,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24801,7 +25127,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 20",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24834,7 +25161,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length must be between 8 and 128",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24867,7 +25195,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24900,7 +25229,8 @@
         "body": {
             "message": "Bad Request",
             "error": "At least one character set must be enabled",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -25137,7 +25467,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be \"random\" or \"passphrase\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -25476,7 +25807,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/password/extra' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -25509,7 +25841,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/password' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -25542,7 +25875,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/password' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -25575,7 +25909,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/password' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -25659,7 +25994,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -26021,7 +26357,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26054,7 +26391,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26087,7 +26425,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26120,7 +26459,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26153,7 +26493,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26233,7 +26574,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26266,7 +26608,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26299,7 +26642,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26332,7 +26676,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26365,7 +26710,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26398,7 +26744,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26666,7 +27013,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be between 1 and 6",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26840,7 +27188,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26873,7 +27222,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26906,7 +27256,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26939,7 +27290,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26972,7 +27324,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Difficulty must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27428,7 +27781,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/pow/extra' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -27461,7 +27815,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -27494,7 +27849,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a token (?token={token})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -27605,7 +27961,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -28008,7 +28365,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text exceeds maximum length of 1000",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28041,7 +28399,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text exceeds maximum length of 1000",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28148,7 +28507,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Key must be at least 8 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28218,7 +28578,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Key must be at least 8 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28362,7 +28723,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28395,7 +28757,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28428,7 +28791,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28461,7 +28825,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28494,7 +28859,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28527,7 +28893,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28560,7 +28927,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"cipher\" argument must be of type string. Received an instance of Array",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28593,7 +28961,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28626,7 +28995,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28659,7 +29029,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"size\" argument must be of type number. Received undefined",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28692,7 +29063,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"size\" argument must be of type number. Received undefined",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28725,7 +29097,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"size\" argument must be of type number. Received undefined",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28758,7 +29131,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -28791,7 +29165,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Key must be at least 8 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28824,7 +29199,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -28857,7 +29233,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -28890,7 +29267,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -28923,7 +29301,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -28956,7 +29335,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -28989,7 +29369,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (123)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29022,7 +29403,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type boolean (true)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29055,7 +29437,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29088,7 +29471,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29121,7 +29505,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a key (&key={key})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29154,7 +29539,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a key (&key={key})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29187,7 +29573,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a key (&key={key})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29220,7 +29607,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a key (&key={key})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29253,7 +29641,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a key (&key={key})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29286,7 +29675,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"password\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, or DataView. Received type number (12345678)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29319,7 +29709,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"password\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, or DataView. Received type number (5)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29352,7 +29743,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"password\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, or DataView. Received type boolean (true)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29385,7 +29777,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"password\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, or DataView. Received an instance of Array",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29418,7 +29811,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Key must be at least 8 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29451,7 +29845,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The \"password\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, or DataView. Received an instance of Object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29686,7 +30081,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29719,7 +30115,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29752,7 +30149,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Key must be at least 8 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29785,7 +30183,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29818,7 +30217,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29851,7 +30251,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29884,7 +30285,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29917,7 +30319,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29950,7 +30353,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29983,7 +30387,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30016,7 +30421,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30049,7 +30455,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30082,7 +30489,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30214,7 +30622,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30247,7 +30656,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30280,7 +30690,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported algorithm. Use one of: aes-256-gcm, aes-256-cbc, aes-128-gcm",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30313,7 +30724,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30346,7 +30758,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Key must be at least 8 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30379,7 +30792,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30412,7 +30826,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30445,7 +30860,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (123)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30478,7 +30894,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type boolean (true)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30511,7 +30928,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30544,7 +30962,8 @@
         "body": {
             "message": "Bad Request",
             "error": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received an instance of Object",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30577,7 +30996,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a key (&key={key})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30610,7 +31030,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30643,7 +31064,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Key must be at least 8 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30676,7 +31098,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid key or corrupted data",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30709,7 +31132,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30742,7 +31166,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30775,7 +31200,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30808,7 +31234,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30841,7 +31268,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30874,7 +31302,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -30907,7 +31336,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30940,7 +31370,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -30973,7 +31404,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -31006,7 +31438,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -31039,7 +31472,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -31072,7 +31506,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -31105,7 +31540,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -31138,7 +31574,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -31171,7 +31608,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -31204,7 +31642,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -31237,7 +31676,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a key (&key={key})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -31270,7 +31710,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Action must be \"encrypt\" or \"decrypt\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -31303,7 +31744,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -31342,7 +31784,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -31375,7 +31818,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide an action (?action=encrypt|decrypt)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -31408,7 +31852,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -31441,7 +31886,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -31540,7 +31986,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -32563,7 +33010,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -32596,7 +33044,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -32629,7 +33078,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -32794,7 +33244,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -32827,7 +33278,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -32893,7 +33345,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -32926,7 +33379,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -32959,7 +33413,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33019,7 +33474,8 @@
         "body": {
             "message": "Bad Request",
             "error": "tokenTypes[lowerType] is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33052,7 +33508,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33085,7 +33542,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33118,7 +33576,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33151,7 +33610,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33184,7 +33644,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33217,7 +33678,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid token type. Valid types: alpha, alphanum, base64, hex, num, punct, urlsafe, uuid",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33283,7 +33745,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33382,7 +33845,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot exceed 4096.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33415,7 +33879,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33448,7 +33913,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33481,7 +33947,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33514,7 +33981,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot exceed 4096.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33547,7 +34015,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33646,7 +34115,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33745,7 +34215,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33910,7 +34381,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33943,7 +34415,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -33976,7 +34449,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34042,7 +34516,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34075,7 +34550,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot be less than 12.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34108,7 +34584,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Length cannot exceed 4096.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34174,7 +34651,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34207,7 +34685,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34240,7 +34719,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34273,7 +34753,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34306,7 +34787,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34372,7 +34854,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34405,7 +34888,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34537,7 +35021,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34570,7 +35055,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34603,7 +35089,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -34636,7 +35123,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid number.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35005,7 +35493,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -35044,7 +35533,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -35083,7 +35573,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -35122,7 +35613,8 @@
             "error": {
                 "$volatile": "any"
             },
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -35221,7 +35713,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -35254,7 +35747,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -35353,7 +35847,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -35386,7 +35881,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -35419,7 +35915,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     }
 ]

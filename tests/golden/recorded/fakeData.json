@@ -2015,7 +2015,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \" fr\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2048,7 +2049,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"fr \". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2081,7 +2083,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2114,7 +2117,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2147,7 +2151,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"  \". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2180,7 +2185,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"0\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2213,7 +2219,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"xx\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2246,7 +2253,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"gb\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2279,7 +2287,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"france\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2312,7 +2321,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"fr,us\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2345,7 +2355,8 @@
         "body": {
             "message": "Bad Request",
             "error": "(countryCode ?? random(...)).toLowerCase is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2378,7 +2389,8 @@
         "body": {
             "message": "Bad Request",
             "error": "(countryCode ?? random(...)).toLowerCase is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2411,7 +2423,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"fré\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2444,7 +2457,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"🇫🇷\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2477,7 +2491,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2510,7 +2525,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown country code \"i̇s\". Supported: fr, us, uk, de, es",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2633,7 +2649,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Cannot read properties of undefined (reading 'length')",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2666,7 +2683,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Cannot read properties of undefined (reading 'length')",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3437,7 +3455,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3470,7 +3489,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3503,7 +3523,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3536,7 +3557,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3569,7 +3591,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3602,7 +3625,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3635,7 +3659,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3668,7 +3693,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3827,7 +3853,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4034,7 +4061,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4541,7 +4569,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4844,7 +4873,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5003,7 +5033,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5036,7 +5067,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5069,7 +5101,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5102,7 +5135,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5135,7 +5169,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid count (&count={n})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5492,7 +5527,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/address' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -5525,7 +5561,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/address' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -7682,7 +7719,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"VISA\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7715,7 +7753,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"Visa\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7748,7 +7787,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"visa \". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7781,7 +7821,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \" \". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7814,7 +7855,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"0\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7847,7 +7889,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"diners\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7880,7 +7923,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"jcb\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7913,7 +7957,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"vîsa\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7946,7 +7991,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"💳\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7979,7 +8025,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8012,7 +8059,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"visa,amex\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8045,7 +8093,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"visa,visa\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8078,7 +8127,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"x,y\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8195,7 +8245,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"constructor\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8228,7 +8279,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"toString\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9419,7 +9471,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9452,7 +9505,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9485,7 +9539,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9518,7 +9573,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9551,7 +9607,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9584,7 +9641,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9617,7 +9675,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9650,7 +9709,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -9809,7 +9869,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10016,7 +10077,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10523,7 +10585,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10826,7 +10889,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -10985,7 +11049,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11018,7 +11083,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11219,7 +11285,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11252,7 +11319,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11285,7 +11353,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11318,7 +11387,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11351,7 +11421,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11384,7 +11455,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11417,7 +11489,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11450,7 +11523,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11483,7 +11557,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11516,7 +11591,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unknown brand \"zzz\". Valid options: visa, mastercard, amex, discover",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11549,7 +11625,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be an integer between 1 and 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11582,7 +11659,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Format must be \"full\" or \"masked\"",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11933,7 +12011,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/credit' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -11966,7 +12045,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/credit' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -12689,7 +12769,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of sides must be between 2 and 1000",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12722,7 +12803,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of sides must be between 2 and 1000",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12755,7 +12837,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of sides must be between 2 and 1000",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14690,7 +14773,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of dice must be between 1 and 100",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14723,7 +14807,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of dice must be between 1 and 100",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14756,7 +14841,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of dice must be between 1 and 100",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14903,7 +14989,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of dice must be between 1 and 100",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14936,7 +15023,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of dice must be between 1 and 100",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14969,7 +15057,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number of sides must be between 2 and 1000",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15407,7 +15496,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15440,7 +15530,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15473,7 +15564,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15506,7 +15598,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15815,7 +15908,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15977,7 +16071,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16010,7 +16105,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16043,7 +16139,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a roll notation (?roll=2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -16076,7 +16173,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a roll notation (?roll=2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -16109,7 +16207,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16142,7 +16241,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16175,7 +16275,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16208,7 +16309,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16241,7 +16343,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16274,7 +16377,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16307,7 +16411,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16340,7 +16445,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16373,7 +16479,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16406,7 +16513,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16439,7 +16547,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16472,7 +16581,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16505,7 +16615,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16538,7 +16649,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16571,7 +16683,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16604,7 +16717,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16637,7 +16751,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16670,7 +16785,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid notation. Use NdX or NdX+M (e.g. 2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16763,7 +16879,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Roll must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16796,7 +16913,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Roll must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16829,7 +16947,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Roll must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16862,7 +16981,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a roll notation (?roll=2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -16895,7 +17015,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Roll must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16928,7 +17049,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a roll notation (?roll=2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -17021,7 +17143,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a roll notation (?roll=2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -17054,7 +17177,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a roll notation (?roll=2d6+3)",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -17207,7 +17331,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/dice' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -17240,7 +17365,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/dice' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -19925,7 +20051,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6//personal' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -21902,7 +22029,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/personal' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -21935,7 +22063,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/personal' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -21968,7 +22097,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/personal' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -22553,7 +22683,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6//username' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -23000,7 +23131,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/username' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -23033,7 +23165,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/username' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -23066,7 +23199,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/username' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -23681,7 +23815,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23714,7 +23849,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23747,7 +23883,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23780,7 +23917,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23813,7 +23951,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23846,7 +23985,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23879,7 +24019,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23912,7 +24053,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23945,7 +24087,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23978,7 +24121,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24011,7 +24155,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24203,7 +24348,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24236,7 +24382,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24464,7 +24611,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24803,7 +24951,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 50",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24836,7 +24985,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24869,7 +25019,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24902,7 +25053,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24935,7 +25087,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -25005,7 +25158,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -25038,7 +25192,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26734,7 +26889,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26872,7 +27028,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid UUID (?uuid={uuid})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26905,7 +27062,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid UUID (?uuid={uuid})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26938,7 +27096,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid UUID (?uuid={uuid})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27193,7 +27352,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/uuid' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -27226,7 +27386,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/uuid' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {

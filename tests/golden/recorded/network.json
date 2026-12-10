@@ -5051,7 +5051,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A User-Agent string is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5084,7 +5085,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A User-Agent string is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5522,7 +5524,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A User-Agent string is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5555,7 +5558,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A User-Agent string is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5912,7 +5916,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A User-Agent string is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6593,7 +6598,8 @@
         "body": {
             "message": "Bad Request",
             "error": "User-Agent must be less than 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6788,7 +6794,8 @@
         "body": {
             "message": "Bad Request",
             "error": "User-Agent must be less than 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6983,7 +6990,8 @@
         "body": {
             "message": "Bad Request",
             "error": "User-Agent must be less than 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7097,7 +7105,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A User-Agent string is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7130,7 +7139,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/agent' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -7163,7 +7173,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/agent' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -7358,7 +7369,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/agent/extra' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -8693,7 +8705,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/domain' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -8726,7 +8739,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/domain' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -11909,7 +11923,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -11942,7 +11957,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -11975,7 +11991,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -12008,7 +12025,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -12041,7 +12059,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -12074,7 +12093,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -13307,7 +13327,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13340,7 +13361,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13373,7 +13395,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13406,7 +13429,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13439,7 +13463,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13472,7 +13497,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13505,7 +13531,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13538,7 +13565,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13571,7 +13599,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13604,7 +13633,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat2 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13637,7 +13667,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon2 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13670,7 +13701,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13703,7 +13735,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13736,7 +13769,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13769,7 +13803,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13802,7 +13837,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13835,7 +13871,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -13943,7 +13980,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14051,7 +14089,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14159,7 +14198,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon1 must be between -180 and 180",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14267,7 +14307,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon1 must be between -180 and 180",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14300,7 +14341,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat2 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14333,7 +14375,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat2 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14366,7 +14409,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon2 must be between -180 and 180",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14399,7 +14443,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon2 must be between -180 and 180",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14432,7 +14477,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14465,7 +14511,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14498,7 +14545,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14531,7 +14579,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be between -90 and 90",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14564,7 +14613,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14597,7 +14647,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon1 must be between -180 and 180",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14630,7 +14681,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14663,7 +14715,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lon2 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14696,7 +14749,8 @@
         "body": {
             "message": "Bad Request",
             "error": "lat1 must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14729,7 +14783,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -14762,7 +14817,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide lat1, lon1, lat2 and lon2",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15020,7 +15076,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/geo' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -15053,7 +15110,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/geo' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -16577,7 +16635,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16610,7 +16669,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16643,7 +16703,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16721,7 +16782,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16754,7 +16816,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16787,7 +16850,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -16820,7 +16884,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17351,7 +17416,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17384,7 +17450,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17417,7 +17484,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17450,7 +17518,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17483,7 +17552,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17516,7 +17586,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17549,7 +17620,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17582,7 +17654,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17615,7 +17688,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17873,7 +17947,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17906,7 +17981,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17939,7 +18015,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -17972,7 +18049,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18005,7 +18083,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18038,7 +18117,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18071,7 +18151,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18104,7 +18185,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -18137,7 +18219,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19145,7 +19228,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19178,7 +19262,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19289,7 +19374,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid array length",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19439,7 +19525,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19472,7 +19559,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19505,7 +19593,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19655,7 +19744,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19688,7 +19778,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -19760,7 +19851,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20030,7 +20122,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20063,7 +20156,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20138,7 +20232,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20288,7 +20383,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20321,7 +20417,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20714,7 +20811,8 @@
         "body": {
             "message": "Bad Request",
             "error": "An IP address is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20747,7 +20845,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20780,7 +20879,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20813,7 +20913,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20846,7 +20947,8 @@
         "body": {
             "message": "Bad Request",
             "error": "An IP address is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20879,7 +20981,8 @@
         "body": {
             "message": "Bad Request",
             "error": "An IP address is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -20912,7 +21015,8 @@
         "body": {
             "message": "Bad Request",
             "error": "An IP address is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21035,7 +21139,8 @@
         "body": {
             "message": "Bad Request",
             "error": "An IP address is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21203,7 +21308,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21236,7 +21342,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21269,7 +21376,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Address is too long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21302,7 +21410,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21335,7 +21444,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Address is too long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21368,7 +21478,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21401,7 +21512,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21434,7 +21546,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Address is too long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -21512,7 +21625,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/ip' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -21545,7 +21659,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/ip' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -22859,7 +22974,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -22892,7 +23008,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -22925,7 +23042,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -22958,7 +23076,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -22991,7 +23110,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23024,7 +23144,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23057,7 +23178,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23135,7 +23257,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23168,7 +23291,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23201,7 +23325,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23312,7 +23437,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23345,7 +23471,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23378,7 +23505,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv4 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23453,7 +23581,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IP address format",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23486,7 +23615,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Address is too long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23519,7 +23649,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid IPv6 address",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23681,7 +23812,8 @@
         "body": {
             "message": "Bad Request",
             "error": "An IP address is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24547,7 +24679,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24580,7 +24713,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27680,7 +27814,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27713,7 +27848,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27746,7 +27882,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27779,7 +27916,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27812,7 +27950,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -27845,7 +27984,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28007,7 +28147,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28040,7 +28181,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28073,7 +28215,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28106,7 +28249,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28139,7 +28283,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28215,7 +28360,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28463,7 +28609,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28496,7 +28643,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28529,7 +28677,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28562,7 +28711,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28595,7 +28745,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28628,7 +28779,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28981,7 +29133,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29014,7 +29167,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29047,7 +29201,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29080,7 +29235,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29113,7 +29269,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29146,7 +29303,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29179,7 +29337,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29212,7 +29371,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -29425,7 +29585,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29505,7 +29666,8 @@
         "body": {
             "message": "Bad Request",
             "error": "URL cannot exceed 2048 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29585,7 +29747,8 @@
         "body": {
             "message": "Bad Request",
             "error": "URL cannot exceed 2048 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29618,7 +29781,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29651,7 +29815,8 @@
         "body": {
             "message": "Bad Request",
             "error": "URL cannot exceed 2048 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29684,7 +29849,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/url' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -29717,7 +29883,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/url' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -34319,7 +34486,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/headers/extra' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -34352,7 +34520,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/headers' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -34385,7 +34554,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/headers' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -34418,7 +34588,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint not available in v6.",
-            "status": 404
+            "status": 404,
+            "code": "not_available_in_version"
         }
     },
     {
@@ -34451,7 +34622,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint not available in v6.",
-            "status": 404
+            "status": 404,
+            "code": "not_available_in_version"
         }
     },
     {
@@ -34484,7 +34656,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint not available in v6.",
-            "status": 404
+            "status": 404,
+            "code": "not_available_in_version"
         }
     },
     {
@@ -34517,7 +34690,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint not available in v6.",
-            "status": 404
+            "status": 404,
+            "code": "not_available_in_version"
         }
     },
     {
@@ -34550,7 +34724,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint not available in v6.",
-            "status": 404
+            "status": 404,
+            "code": "not_available_in_version"
         }
     },
     {
@@ -34583,7 +34758,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -34616,7 +34792,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -34649,7 +34826,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -34682,7 +34860,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -34715,7 +34894,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unexpected token 'n', \"null\" is not valid JSON",
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -34748,7 +34928,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unexpected token '\"', \"\"https://1\"... is not valid JSON",
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -34781,7 +34962,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unexpected token '4', \"42\" is not valid JSON",
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -34814,7 +34996,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unexpected token 't', \"true\" is not valid JSON",
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -34847,7 +35030,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unexpected token 'f', \"false\" is not valid JSON",
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -34880,7 +35064,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unexpected token '0', \"0\" is not valid JSON",
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -34913,7 +35098,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unexpected token '\"', \"\"\"\" is not valid JSON",
-            "status": 400
+            "status": 400,
+            "code": "malformed_body"
         }
     },
     {
@@ -34946,7 +35132,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -34979,7 +35166,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -35012,7 +35200,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35045,7 +35234,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35078,7 +35268,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -35111,7 +35302,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -35144,7 +35336,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -35177,7 +35370,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35210,7 +35404,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35243,7 +35438,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35276,7 +35472,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35309,7 +35506,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35342,7 +35540,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35375,7 +35574,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35408,7 +35608,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35441,7 +35642,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35474,7 +35676,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35507,7 +35710,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -35540,7 +35744,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -35573,7 +35778,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35606,7 +35812,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35639,7 +35846,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35672,7 +35880,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35705,7 +35914,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35738,7 +35948,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35771,7 +35982,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35804,7 +36016,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35837,7 +36050,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35870,7 +36084,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35903,7 +36118,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35936,7 +36152,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -35969,7 +36186,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36002,7 +36220,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36035,7 +36254,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36068,7 +36288,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36101,7 +36322,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Request cannot be constructed from a URL that includes credentials: https://user:pass@127.0.0.1/a.ics",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36134,7 +36356,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Request cannot be constructed from a URL that includes credentials: https://user@127.0.0.1/a.ics",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36167,7 +36390,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Request cannot be constructed from a URL that includes credentials: https://user:pass@example.com/a.ics",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36200,7 +36424,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36233,7 +36458,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36266,7 +36492,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36299,7 +36526,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36332,7 +36560,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36365,7 +36594,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36398,7 +36628,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36431,7 +36662,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36464,7 +36696,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36497,7 +36730,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36530,7 +36764,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36563,7 +36798,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36596,7 +36832,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36629,7 +36866,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36662,7 +36900,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36695,7 +36934,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36728,7 +36968,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36761,7 +37002,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36794,7 +37036,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36827,7 +37070,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36860,7 +37104,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36893,7 +37138,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36926,7 +37172,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36959,7 +37206,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -36992,7 +37240,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37025,7 +37274,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37058,7 +37308,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37091,7 +37342,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37124,7 +37376,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37157,7 +37410,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37190,7 +37444,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37223,7 +37478,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37256,7 +37512,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37289,7 +37546,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37322,7 +37580,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37355,7 +37614,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37388,7 +37648,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37421,7 +37682,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37454,7 +37716,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37487,7 +37750,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37520,7 +37784,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37553,7 +37818,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37586,7 +37852,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37619,7 +37886,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37652,7 +37920,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37685,7 +37954,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37718,7 +37988,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37751,7 +38022,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37784,7 +38056,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37817,7 +38090,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37850,7 +38124,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37883,7 +38158,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37916,7 +38192,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37949,7 +38226,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -37982,7 +38260,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38015,7 +38294,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38048,7 +38328,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38081,7 +38362,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38114,7 +38396,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38147,7 +38430,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38180,7 +38464,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38213,7 +38498,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38246,7 +38532,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38279,7 +38566,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38312,7 +38600,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38345,7 +38634,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38378,7 +38668,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38411,7 +38702,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38444,7 +38736,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38477,7 +38770,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38510,7 +38804,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38543,7 +38838,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38576,7 +38872,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38609,7 +38906,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38642,7 +38940,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38675,7 +38974,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38708,7 +39008,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38741,7 +39042,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Only HTTPS URLs are allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38774,7 +39076,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38807,7 +39110,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -38840,7 +39144,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -38873,7 +39178,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38906,7 +39212,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38939,7 +39246,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -38972,7 +39280,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -39011,7 +39320,8 @@
             "error": {
                 "$volatile": "string"
             },
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -39044,7 +39354,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -39077,7 +39388,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -39110,7 +39422,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -39143,7 +39456,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid ICS file URL (?url={URL})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -39176,7 +39490,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -39209,7 +39524,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -39242,7 +39558,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Access to private/internal hosts is not allowed.",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     }
 ]

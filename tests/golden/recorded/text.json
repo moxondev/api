@@ -59,7 +59,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -92,7 +93,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -185,7 +187,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -248,7 +251,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -281,7 +285,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -344,7 +349,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid Base64 string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -377,7 +383,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -440,7 +447,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -473,7 +481,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -566,7 +575,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -629,7 +639,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -662,7 +673,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -755,7 +767,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -818,7 +831,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -851,7 +865,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -944,7 +959,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1007,7 +1023,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1040,7 +1057,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1073,7 +1091,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported Morse sequence: '0'",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1136,7 +1155,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1199,7 +1219,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1232,7 +1253,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1325,7 +1347,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1388,7 +1411,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1421,7 +1445,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1454,7 +1479,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Shift must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1487,7 +1513,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Shift must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1520,7 +1547,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1583,7 +1611,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1616,7 +1645,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1709,7 +1739,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1772,7 +1803,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1805,7 +1837,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1838,7 +1871,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Each binary group must contain 8 bits",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1871,7 +1905,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Each binary group must contain 8 bits",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1904,7 +1939,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -1937,7 +1973,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -1970,7 +2007,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -2003,7 +2041,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2036,7 +2075,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2069,7 +2109,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2102,7 +2143,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2135,7 +2177,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2168,7 +2211,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2201,7 +2245,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2234,7 +2279,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2267,7 +2313,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -2300,7 +2347,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid Base64 string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2363,7 +2411,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid Base64 string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2396,7 +2445,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid Base64 string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2459,7 +2509,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid Base64 string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2492,7 +2543,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid Base64 string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2585,7 +2637,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL-encoded string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2618,7 +2671,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid URL-encoded string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2711,7 +2765,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported character in Morse code: '#'",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2744,7 +2799,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported character in Morse code: 'É'",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -2927,7 +2983,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported Morse sequence: '.-.-.-.-.-'",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3050,7 +3107,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Unsupported Morse sequence: 'abc'",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3143,7 +3201,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Shift must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3476,7 +3535,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Shift must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3539,7 +3599,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Shift must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3572,7 +3633,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Shift must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3695,7 +3757,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Each binary group must contain 8 bits",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3728,7 +3791,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid binary string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3791,7 +3855,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Each binary group must contain 8 bits",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3824,7 +3889,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Each binary group must contain 8 bits",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3917,7 +3983,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -3980,7 +4047,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4043,7 +4111,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4106,7 +4175,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4169,7 +4239,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4232,7 +4303,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4295,7 +4367,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4358,7 +4431,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4421,7 +4495,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4484,7 +4559,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4547,7 +4623,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4640,7 +4717,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -4733,7 +4811,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4766,7 +4845,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4799,7 +4879,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4832,7 +4913,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={method})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -4895,7 +4977,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/encode/extra' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -4928,7 +5011,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/encode' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -4961,7 +5045,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/encode' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -4994,7 +5079,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -5027,7 +5113,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -5120,7 +5207,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -5153,7 +5241,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -5186,7 +5275,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5219,7 +5309,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5252,7 +5343,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5285,7 +5377,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5318,7 +5411,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5351,7 +5445,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5384,7 +5479,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5417,7 +5513,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5450,7 +5547,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5483,7 +5581,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a valid method (?method={slug|stats|lorem|number})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -5606,7 +5705,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5639,7 +5739,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5672,7 +5773,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5765,7 +5867,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -5798,7 +5901,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6131,7 +6235,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6272,7 +6377,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6305,7 +6411,8 @@
         "body": {
             "message": "Bad Request",
             "error": "A value is required",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -6446,7 +6553,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a string",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7289,7 +7397,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be less than 1000 characters long",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7646,7 +7755,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 500",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7679,7 +7789,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 500",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7820,7 +7931,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 500",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -7961,7 +8073,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 500",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8030,7 +8143,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 500",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8243,7 +8357,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be one of: words, sentences, paragraphs",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8276,7 +8391,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be one of: words, sentences, paragraphs",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8309,7 +8425,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Type must be one of: words, sentences, paragraphs",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -8342,7 +8459,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Count must be between 1 and 500",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11081,7 +11199,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11114,7 +11233,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11207,7 +11327,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Lang must be one of: fr, en",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11240,7 +11361,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number must be less than 1 billion",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11273,7 +11395,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number must be less than 1 billion",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11306,7 +11429,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number must be less than 1 billion",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11339,7 +11463,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number must be less than 1 billion",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11372,7 +11497,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be an integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11465,7 +11591,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11498,7 +11625,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11591,7 +11719,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Number must be less than 1 billion",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11684,7 +11813,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be an integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11717,7 +11847,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be an integer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11750,7 +11881,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11783,7 +11915,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11846,7 +11979,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Lang must be one of: fr, en",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11879,7 +12013,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Lang must be one of: fr, en",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11912,7 +12047,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Lang must be one of: fr, en",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11945,7 +12081,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Lang must be one of: fr, en",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -11978,7 +12115,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12011,7 +12149,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Lang must be one of: fr, en",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -12044,7 +12183,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -14180,7 +14320,8 @@
         "body": {
             "message": "Bad Request",
             "error": "flags.split is not a function",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15557,7 +15698,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a pattern (?pattern={regex})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15590,7 +15732,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={string})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15623,7 +15766,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a pattern (?pattern={regex})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15656,7 +15800,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a pattern (?pattern={regex})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15689,7 +15834,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={string})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -15722,7 +15868,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a pattern (?pattern={regex})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15755,7 +15902,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (&text={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15788,7 +15936,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a pattern (?pattern={regex})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -15821,7 +15970,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a pattern (?pattern={regex})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23402,7 +23552,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Pattern must be under 200 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23495,7 +23646,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must be under 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23588,7 +23740,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Pattern must be under 200 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23621,7 +23774,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Pattern took too long to evaluate",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -23654,7 +23808,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Pattern took too long to evaluate",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -24263,7 +24418,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a pattern (?pattern={regex})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -24356,7 +24512,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/regex' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -24449,7 +24606,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24482,7 +24640,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24515,7 +24674,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24548,7 +24708,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24581,7 +24742,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24614,7 +24776,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24647,7 +24810,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24680,7 +24844,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24713,7 +24878,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24746,7 +24912,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24779,7 +24946,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24812,7 +24980,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24845,7 +25014,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24878,7 +25048,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24911,7 +25082,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24944,7 +25116,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -24977,7 +25150,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25010,7 +25184,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25043,7 +25218,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25076,7 +25252,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25109,7 +25286,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25142,7 +25320,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25175,7 +25354,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25208,7 +25388,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25241,7 +25422,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25274,7 +25456,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25307,7 +25490,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25340,7 +25524,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25373,7 +25558,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25406,7 +25592,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25439,7 +25626,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25472,7 +25660,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25505,7 +25694,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25538,7 +25728,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25571,7 +25762,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25604,7 +25796,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25637,7 +25830,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25670,7 +25864,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25703,7 +25898,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -25802,7 +25998,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second string (str2={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26000,7 +26197,8 @@
         "body": {
             "message": "Bad Request",
             "error": "First string exceeds 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26033,7 +26231,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Second string exceeds 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26066,7 +26265,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26099,7 +26299,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26132,7 +26333,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26165,7 +26367,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second string (str2={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26198,7 +26401,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26231,7 +26435,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26264,7 +26469,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26297,7 +26503,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26330,7 +26537,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second string (str2={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26363,7 +26571,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26396,7 +26605,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26429,7 +26639,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26462,7 +26673,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second string (str2={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26495,7 +26707,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26528,7 +26741,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second string (str2={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26561,7 +26775,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26660,7 +26875,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26726,7 +26942,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first string (str1={string})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -26858,7 +27075,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -28343,7 +28561,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28376,7 +28595,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28409,7 +28629,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28442,7 +28663,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28475,7 +28697,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28508,7 +28731,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28541,7 +28765,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28574,7 +28799,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28607,7 +28833,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28640,7 +28867,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28673,7 +28901,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28706,7 +28935,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28739,7 +28969,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28772,7 +29003,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28805,7 +29037,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second text (b={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28838,7 +29071,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28871,7 +29105,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28904,7 +29139,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28937,7 +29173,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -28970,7 +29207,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29003,7 +29241,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29036,7 +29275,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29069,7 +29309,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29102,7 +29343,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second text (b={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29135,7 +29377,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second text (b={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29168,7 +29411,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second text (b={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29201,7 +29445,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second text (b={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29234,7 +29479,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second text (b={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29267,7 +29513,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a second text (b={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29300,7 +29547,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29386,7 +29634,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29419,7 +29668,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29452,7 +29702,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a first text (a={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29538,7 +29789,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Texts must be 10000 characters or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29624,7 +29876,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Texts must be 10000 characters or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -29657,7 +29910,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -29690,7 +29944,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -45768,7 +46023,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Texts must contain 2000 lines or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -45801,7 +46057,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Texts must contain 2000 lines or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -45834,7 +46091,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Mode must be one of: line, word",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -61912,7 +62170,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Texts must contain 2000 words or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -61945,7 +62204,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Texts must contain 2000 words or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -61978,7 +62238,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Texts must contain 2000 words or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -63636,7 +63897,8 @@
         "body": {
             "message": "Unauthorized",
             "error": "Invalid token.",
-            "status": 401
+            "status": 401,
+            "code": "invalid_token"
         }
     },
     {
@@ -63669,7 +63931,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -63702,7 +63965,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -63735,7 +63999,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -63768,7 +64033,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -65236,7 +65502,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65269,7 +65536,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65302,7 +65570,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65335,7 +65604,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65368,7 +65638,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65401,7 +65672,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65434,7 +65706,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65467,7 +65740,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65500,7 +65774,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65533,7 +65808,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65566,7 +65842,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65599,7 +65876,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65632,7 +65910,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Language must be one of: en, fr",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65665,7 +65944,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -65698,7 +65978,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -65731,7 +66012,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -65764,7 +66046,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -65797,7 +66080,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65830,7 +66114,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65863,7 +66148,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65896,7 +66182,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65929,7 +66216,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -65962,7 +66250,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -65995,7 +66284,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -66028,7 +66318,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -66061,7 +66352,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -66094,7 +66386,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -66127,7 +66420,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -66160,7 +66454,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -66234,7 +66529,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -66308,7 +66604,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -66341,7 +66638,8 @@
         "body": {
             "message": "Payload Too Large",
             "error": "request entity too large",
-            "status": 413
+            "status": 413,
+            "code": "payload_too_large"
         }
     },
     {
@@ -66374,7 +66672,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -66530,7 +66829,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -66563,7 +66863,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -66596,7 +66897,8 @@
         "body": {
             "message": "Method Not Allowed",
             "error": "This endpoint only supports POST requests.",
-            "status": 405
+            "status": 405,
+            "code": "method_not_allowed"
         }
     },
     {
@@ -67539,7 +67841,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be 100 characters or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67607,7 +67910,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Value must be 100 characters or fewer",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67640,7 +67944,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67673,7 +67978,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67706,7 +68012,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67739,7 +68046,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67772,7 +68080,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67805,7 +68114,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67838,7 +68148,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 16",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67871,7 +68182,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 2",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67904,7 +68216,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 2",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67937,7 +68250,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 8",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -67970,7 +68284,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68003,7 +68318,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68036,7 +68352,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68069,7 +68386,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68102,7 +68420,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68135,7 +68454,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68203,7 +68523,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a value (?value={value})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -68236,7 +68557,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a value (?value={value})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -68269,7 +68591,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a value (?value={value})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -68302,7 +68625,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68335,7 +68659,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a value (?value={value})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68368,7 +68693,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a value (?value={value})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68401,7 +68727,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68434,7 +68761,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68467,7 +68795,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68500,7 +68829,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68533,7 +68863,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68566,7 +68897,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68599,7 +68931,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68632,7 +68965,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68665,7 +68999,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68698,7 +69033,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68731,7 +69067,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68764,7 +69101,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68797,7 +69135,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68830,7 +69169,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68863,7 +69203,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68931,7 +69272,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68964,7 +69306,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -68997,7 +69340,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -69030,7 +69374,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be a number",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -69203,7 +69548,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -69236,7 +69582,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -69269,7 +69616,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Base must be between 2 and 36",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -69372,7 +69720,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a value (?value={value})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -69440,7 +69789,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a value (?value={value})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -69473,7 +69823,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -69506,7 +69857,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid value for base 10",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -69539,7 +69891,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/base' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -69572,7 +69925,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/base' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -69805,7 +70159,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -70003,7 +70358,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -70201,7 +70557,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -70399,7 +70756,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -70597,7 +70955,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -70795,7 +71154,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -70993,7 +71353,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71191,7 +71552,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71389,7 +71751,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71488,7 +71851,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71521,7 +71885,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71554,7 +71919,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71587,7 +71953,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71620,7 +71987,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71653,7 +72021,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71686,7 +72055,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71719,7 +72089,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71752,7 +72123,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71785,7 +72157,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71818,7 +72191,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -71851,7 +72225,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -71884,7 +72259,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -71917,7 +72293,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -72016,7 +72393,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -72049,7 +72427,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -72148,7 +72527,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text must contain at least one alphanumeric character",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -72940,7 +73320,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text cannot exceed 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -73006,7 +73387,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text cannot exceed 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -73039,7 +73421,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Text cannot exceed 1000 characters",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -73072,7 +73455,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Invalid target case. Valid values: camel, pascal, snake, kebab, constant, title, sentence, upper, lower",
-            "status": 400
+            "status": 400,
+            "code": "invalid_parameter"
         }
     },
     {
@@ -73171,7 +73555,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -73237,7 +73622,8 @@
         "body": {
             "message": "Bad Request",
             "error": "Please provide a text (?text={text})",
-            "status": 400
+            "status": 400,
+            "code": "missing_parameter"
         }
     },
     {
@@ -73369,7 +73755,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/case' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
@@ -73402,7 +73789,8 @@
         "body": {
             "message": "Not Found",
             "error": "Endpoint '/v6/case' does not exist.",
-            "status": 404
+            "status": 404,
+            "code": "endpoint_not_found"
         }
     },
     {
