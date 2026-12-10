@@ -928,6 +928,132 @@ describe('Body-parser errors through the error handler', () => {
     });
 });
 
+describe('Tic-tac-toe game errors', () => {
+    const run = Date.now().toString(36);
+    let counter = 0;
+
+    const play = async (
+        version: string,
+        username: string,
+        game: string,
+        move: string,
+        ip = '198.51.100.7',
+    ): Promise<{ status: number; body: Record<string, unknown> }> => {
+        const res = await fetch(`${baseUrl}/${version}/tic-tac-toe${version === 'v6' ? '/play' : ''}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
+            body: JSON.stringify({ username, move, session: `s-${username}`, game }),
+        });
+        return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+    };
+
+    const expectBadRequest = (answer: { status: number; body: Record<string, unknown> }, error: string): void => {
+        assert.equal(answer.status, 400);
+        assert.deepEqual(answer.body, { message: 'Bad Request', error, status: 400 });
+    };
+
+    for (const version of ['v4', 'v5', 'v6']) {
+        test(`${version}: a third player is refused with "Game is full"`, async () => {
+            const id = `${version}-full-${run}-${counter++}`;
+            const [alice, bob, carol] = ['alice', 'bob', 'carol'].map((n) => `${n}-${id}`);
+            assert.equal((await play(version, alice!, id, '1-1')).status, 200);
+            assert.equal((await play(version, bob!, id, '2-2')).status, 200);
+            expectBadRequest(await play(version, carol!, id, '3-3'), 'Game is full, you can only watch.');
+        });
+
+        test(`${version}: a move already made is refused`, async () => {
+            const id = `${version}-dup-${run}-${counter++}`;
+            const [alice, bob] = ['alice', 'bob'].map((n) => `${n}-${id}`);
+            assert.equal((await play(version, alice!, id, '1-1')).status, 200);
+            expectBadRequest(
+                await play(version, bob!, id, '1-1'),
+                'Move already made. Please choose a different move.',
+            );
+        });
+    }
+
+    test('a refused move is not recorded', async () => {
+        const id = `kept-${run}-${counter++}`;
+        const [alice, bob, carol] = ['alice', 'bob', 'carol'].map((n) => `${n}-${id}`);
+        await play('v6', alice!, id, '1-1');
+        await play('v6', bob!, id, '1-1');
+        await play('v6', carol!, id, '2-2');
+        const { body } = await sendJson('POST', '/v6/tic-tac-toe/fetch', { username: alice!, game: id });
+        assert.equal((body.moves as unknown[]).length, 1);
+        assert.deepEqual(body.players, [alice, bob]);
+    });
+
+    describe('per-user rate limit', () => {
+        /**
+         * Fetches a game as one user until the per-user limit answers, spreading the calls over several client
+         * addresses so that the per-address burst limit never takes part.
+         *
+         * @param version - API version to call
+         * @param username - User the limit is counted for
+         * @returns The number of the call that was refused and its answer
+         */
+        const exhaust = async (
+            version: string,
+            username: string,
+        ): Promise<{ call: number; status: number; body: Record<string, unknown> }> => {
+            for (let call = 1; call <= 60; call++) {
+                const res = await fetch(`${baseUrl}/${version}/tic-tac-toe/fetch`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': `198.51.100.${call % 10}` },
+                    body: JSON.stringify({ username, game: `rate-${username}` }),
+                });
+                const body = (await res.json()) as Record<string, unknown>;
+                if (res.status !== 200) return { call, status: res.status, body };
+            }
+            throw new Error('the per-user limit never answered');
+        };
+
+        const expected = [
+            ['v4', 52],
+            ['v5', 51],
+            ['v6', 51],
+        ] as const;
+
+        for (const [version, call] of expected) {
+            test(`${version}: call number ${call} within 10 seconds is refused with a 400`, async () => {
+                const refused = await exhaust(version, `rate-${version}-${run}-${counter++}`);
+                assert.equal(refused.call, call);
+                assert.equal(refused.status, 400);
+                assert.equal(refused.body.message, 'Bad Request');
+                assert.equal(refused.body.status, 400);
+                assert.match(String(refused.body.error), /^Rate limit exceeded\. Try again in \d+ seconds\.$/);
+                assert.deepEqual(Object.keys(refused.body), ['message', 'error', 'status']);
+            });
+        }
+
+        test('the limit is counted per user, not per address', async () => {
+            const first = `rate-first-${run}-${counter++}`;
+            const second = `rate-second-${run}-${counter++}`;
+            await exhaust('v6', first);
+            const res = await fetch(`${baseUrl}/v6/tic-tac-toe/fetch`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.1' },
+                body: JSON.stringify({ username: second, game: `rate-${second}` }),
+            });
+            assert.equal(res.status, 200);
+        });
+
+        test('usernames differing only by case share one limit', async () => {
+            const name = `Rate-Case-${run}-${counter++}`;
+            const first = await exhaust('v6', name);
+            assert.equal(first.status, 400);
+            const res = await fetch(`${baseUrl}/v6/tic-tac-toe/fetch`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.2' },
+                body: JSON.stringify({ username: name.toUpperCase(), game: `rate-${name}` }),
+            });
+            assert.equal(res.status, 400);
+            const body = (await res.json()) as Record<string, unknown>;
+            assert.match(String(body.error), /^Rate limit exceeded\./);
+        });
+    });
+});
+
 describe('GET /v4/headers', () => {
     test('returns headers object with count, ip, method, url', async () => {
         const { status, body } = await getJson('/v4/headers');
