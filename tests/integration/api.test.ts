@@ -752,6 +752,13 @@ describe('Security headers', () => {
         assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
         assert.equal(res.headers.get('x-frame-options'), 'DENY');
     });
+
+    test('asks the search engines not to index a response, an error included', async () => {
+        for (const path of ['/v6/color', '/v6/missing', '/robots.txt']) {
+            const res = await fetch(`${baseUrl}${path}`);
+            assert.equal(res.headers.get('x-robots-tag'), 'noindex', path);
+        }
+    });
 });
 
 describe('Payload size limit', () => {
