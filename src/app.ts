@@ -56,6 +56,7 @@ app.get('/:version/levenshtein', (req: Request, res: Response, next: NextFunctio
         next();
         return;
     }
+    res.setHeader('Allow', 'POST, OPTIONS');
     error(res, 405, 'This endpoint only supports POST requests.');
 });
 
