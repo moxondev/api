@@ -146,6 +146,38 @@ describe('rate limiter: refusals', () => {
         assert.equal(send('203.0.113.7').passed, true);
     });
 
+    test('burst: answers a Retry-After that waits for the request that frees a slot, not the whole window', () => {
+        const { send, at } = setup({ burst: true });
+        assert.equal(send('203.0.113.7').passed, true);
+
+        at(START + 4000);
+        for (let i = 1; i < BURST; i++) assert.equal(send('203.0.113.7').passed, true);
+
+        // The refused request counts in the window, so the second request has to leave: it was made 4 s in
+        at(START + 5000);
+        const refused = send('203.0.113.7');
+        assert.equal(refused.status, 429);
+        assert.equal(refused.headers['retry-after'], '9');
+
+        at(START + 13_999);
+        assert.equal(send('203.0.113.7').status, 429);
+    });
+
+    test('burst: reports the hourly quota without counting the refused request', () => {
+        const { flood, send, limits } = setup({ burst: true });
+        assert.ok(flood(() => '203.0.113.7', BURST).every((o) => o.passed));
+
+        for (let i = 0; i < 3; i++) {
+            const refused = send('203.0.113.7');
+            assert.equal(refused.status, 429);
+            assert.equal(refused.headers['x-ratelimit-limit'], String(HOURLY));
+            assert.equal(refused.headers['x-ratelimit-remaining'], String(HOURLY - BURST));
+            assert.equal(refused.headers['x-ratelimit-reset'], String(Date.UTC(2026, 0, 1, 11, 0, 0) / 1000));
+        }
+
+        assert.equal(limits.used('203.0.113.7', START), BURST);
+    });
+
     test('burst: stays off when disabled', () => {
         assert.ok(
             setup({ burst: false })
