@@ -106,7 +106,12 @@ describe('rate limiter: refusals', () => {
         const outcome = setup().send('203.0.113.7', 'Bearer nope');
         assert.equal(outcome.passed, false);
         assert.equal(outcome.status, 401);
-        assert.deepEqual(outcome.body, { message: 'Unauthorized', error: 'Invalid token.', status: 401 });
+        assert.deepEqual(outcome.body, {
+            message: 'Unauthorized',
+            error: 'Invalid token.',
+            status: 401,
+            code: 'invalid_token',
+        });
     });
 
     test('counts a forwarded address that is not an IP, such as a prototype key, as the socket peer', () => {
@@ -139,6 +144,7 @@ describe('rate limiter: refusals', () => {
             message: 'Too Many Requests',
             error: 'Too many requests, please slow down.',
             status: 429,
+            code: 'rate_limit_burst',
         });
 
         assert.equal(send('203.0.113.8').passed, true);
@@ -199,6 +205,7 @@ describe('rate limiter: refusals', () => {
             message: 'Too Many Requests',
             error: `You have exceeded the limit of ${HOURLY} requests per hour.`,
             status: 429,
+            code: 'rate_limit_hourly',
         });
 
         at(Date.UTC(2026, 0, 1, 11, 0, 1));
@@ -219,6 +226,7 @@ describe('rate limiter: refusals', () => {
             message: 'Too Many Requests',
             error: 'Global rate limit exceeded.',
             status: 429,
+            code: 'rate_limit_global',
         });
 
         at(START + SESSION_TTL + 1);
@@ -310,6 +318,7 @@ describe('rate limiter: client keys', () => {
             message: 'Too Many Requests',
             error: 'Too many requests from your network.',
             status: 429,
+            code: 'rate_limit_network',
         });
         assert.equal(send('2001:db8:1::1').passed, true);
         assert.equal(send('203.0.113.7').passed, true);
