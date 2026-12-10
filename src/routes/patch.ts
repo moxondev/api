@@ -10,7 +10,7 @@ const router = Router();
 // Play a tic-tac-toe move
 router.patch('/:version/tic-tac-toe/:game', (req: Request, res: Response) => {
     if (since(req.version, 6)) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
 
@@ -18,15 +18,15 @@ router.patch('/:version/tic-tac-toe/:game', (req: Request, res: Response) => {
     const { username, move, session } = (req.body as Record<string, string>) || {};
 
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!move) {
-        error(res, 400, 'Please provide a valid move (&move={move})');
+        error(res, 400, 'Please provide a valid move (&move={move})', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
 

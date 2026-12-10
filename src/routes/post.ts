@@ -22,20 +22,20 @@ router.post('/:version/captcha', (req: Request, res: Response) => {
         }
     ).verifyCaptcha;
     if (!verifyFn) {
-        error(res, 404, `Endpoint not available in ${version}.`);
+        error(res, 404, `Endpoint not available in ${version}.`, 'not_available_in_version');
         return;
     }
     if (!token || typeof token !== 'string') {
-        error(res, 400, 'Please provide a token (?token={token})');
+        error(res, 400, 'Please provide a token (?token={token})', 'missing_parameter');
         return;
     }
     if (!answer || typeof answer !== 'string') {
-        error(res, 400, 'Please provide an answer (&answer={answer})');
+        error(res, 400, 'Please provide an answer (&answer={answer})', 'missing_parameter');
         return;
     }
     const min = minLength === undefined ? undefined : Number(minLength);
     if (min !== undefined && (!Number.isInteger(min) || min < 1)) {
-        error(res, 400, 'Please provide a valid minimum length (&minLength={number})');
+        error(res, 400, 'Please provide a valid minimum length (&minLength={number})', 'missing_parameter');
         return;
     }
 
@@ -55,11 +55,11 @@ router.post('/:version/chart', (req: Request, res: Response) => {
     type ChartOutput = { contentType: string; body: string | Record<string, unknown> };
     const chartMod = (req.module as { chart?: Record<string, (d: unknown, o: unknown) => ChartOutput> }).chart;
     if (!chartMod) {
-        error(res, 404, `Endpoint not available in ${version}.`);
+        error(res, 404, `Endpoint not available in ${version}.`, 'not_available_in_version');
         return;
     }
     if (!type || typeof type !== 'string' || !Object.hasOwn(chartMod, type)) {
-        error(res, 400, 'Please provide a valid chart type (?type=bar|line|pie|donut)');
+        error(res, 400, 'Please provide a valid chart type (?type=bar|line|pie|donut)', 'missing_parameter');
         return;
     }
 
@@ -80,15 +80,15 @@ router.post('/:version/chat', (req: Request, res: Response) => {
     const { username, message, timestamp, session, token } = (req.body as Record<string, string>) || {};
 
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!message) {
-        error(res, 400, 'Please provide a message (&message={message})');
+        error(res, 400, 'Please provide a message (&message={message})', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
 
@@ -113,19 +113,19 @@ router.post('/:version/chat/clear', (req: Request, res: Response) => {
     const { version } = req.params;
 
     if (!since(req.version, 6)) {
-        error(res, 404, `Endpoint not available in ${version}.`);
+        error(res, 404, `Endpoint not available in ${version}.`, 'not_available_in_version');
         return;
     }
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!token) {
-        error(res, 400, 'Please provide a valid token (&token={key}).');
+        error(res, 400, 'Please provide a valid token (&token={key}).', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
 
@@ -141,11 +141,11 @@ router.post('/:version/chat/private', (req: Request, res: Response) => {
     const { username, token } = (req.body as Record<string, string>) || {};
 
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!token) {
-        error(res, 400, 'Please provide a valid token (&token={key}).');
+        error(res, 400, 'Please provide a valid token (&token={key}).', 'missing_parameter');
         return;
     }
 
@@ -171,15 +171,15 @@ router.post('/:version/pow', (req: Request, res: Response) => {
         req.module as { verifyPow?: (t: string, n: string, s: ChallengeStorage) => ChallengeVerification }
     ).verifyPow;
     if (!verifyFn) {
-        error(res, 404, `Endpoint not available in ${version}.`);
+        error(res, 404, `Endpoint not available in ${version}.`, 'not_available_in_version');
         return;
     }
     if (!token || typeof token !== 'string') {
-        error(res, 400, 'Please provide a token (?token={token})');
+        error(res, 400, 'Please provide a token (?token={token})', 'missing_parameter');
         return;
     }
     if (nonce === undefined || nonce === null) {
-        error(res, 400, 'Please provide a nonce (&nonce={nonce})');
+        error(res, 400, 'Please provide a nonce (&nonce={nonce})', 'missing_parameter');
         return;
     }
 
@@ -193,26 +193,26 @@ router.post('/:version/pow', (req: Request, res: Response) => {
 // Store tic tac toe games
 router.post('/:version/tic-tac-toe', (req: Request, res: Response) => {
     if (since(req.version, 6)) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
 
     const { username, move, session, game } = (req.body as Record<string, string>) || {};
 
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!move) {
-        error(res, 400, 'Please provide a valid move (&move={move})');
+        error(res, 400, 'Please provide a valid move (&move={move})', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
     if (!game) {
-        error(res, 400, 'Please provide a valid game ID (&game={ID})');
+        error(res, 400, 'Please provide a valid game ID (&game={ID})', 'missing_parameter');
         return;
     }
 
@@ -236,7 +236,7 @@ router.post('/:version/tic-tac-toe/fetch', (req: Request, res: Response) => {
     const privateGame = ((req.body as Record<string, unknown>) || {}).private as boolean | undefined;
 
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
 
@@ -259,19 +259,19 @@ router.post('/:version/tic-tac-toe/forfeit', (req: Request, res: Response) => {
     const { version } = req.params;
 
     if (!since(req.version, 6)) {
-        error(res, 404, `Endpoint not available in ${version}.`);
+        error(res, 404, `Endpoint not available in ${version}.`, 'not_available_in_version');
         return;
     }
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
     if (!game) {
-        error(res, 400, 'Please provide a game ID (&game={ID})');
+        error(res, 400, 'Please provide a game ID (&game={ID})', 'missing_parameter');
         return;
     }
 
@@ -300,23 +300,23 @@ router.post('/:version/tic-tac-toe/play', (req: Request, res: Response) => {
     const { version } = req.params;
 
     if (!since(req.version, 6)) {
-        error(res, 404, `Endpoint not available in ${version}.`);
+        error(res, 404, `Endpoint not available in ${version}.`, 'not_available_in_version');
         return;
     }
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!move) {
-        error(res, 400, 'Please provide a valid move (&move={move})');
+        error(res, 400, 'Please provide a valid move (&move={move})', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
     if (!game) {
-        error(res, 400, 'Please provide a game ID (&game={ID})');
+        error(res, 400, 'Please provide a game ID (&game={ID})', 'missing_parameter');
         return;
     }
 

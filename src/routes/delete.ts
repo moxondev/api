@@ -10,7 +10,7 @@ const router = Router();
 // Clear a private chat
 router.delete('/:version/chat/:token', (req: Request, res: Response) => {
     if (since(req.version, 6)) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
 
@@ -18,11 +18,11 @@ router.delete('/:version/chat/:token', (req: Request, res: Response) => {
     const { username, session } = (req.body as Record<string, string>) || {};
 
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
 
@@ -42,7 +42,7 @@ router.delete('/:version/chat/:token', (req: Request, res: Response) => {
 // Forfeit a tic-tac-toe game
 router.delete('/:version/tic-tac-toe/:game', (req: Request, res: Response) => {
     if (since(req.version, 6)) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
 
@@ -50,11 +50,11 @@ router.delete('/:version/tic-tac-toe/:game', (req: Request, res: Response) => {
     const { username, session } = (req.body as Record<string, string>) || {};
 
     if (!username) {
-        error(res, 400, 'Please provide a username (?username={username})');
+        error(res, 400, 'Please provide a username (?username={username})', 'missing_parameter');
         return;
     }
     if (!session) {
-        error(res, 400, 'Please provide a valid session ID (&session={ID})');
+        error(res, 400, 'Please provide a valid session ID (&session={ID})', 'missing_parameter');
         return;
     }
 

@@ -18,11 +18,11 @@ const router = Router();
 const postOnly = (name: string) => (req: Request, res: Response) => {
     const available = versions[req.version]?.endpoints.post.some((e) => e.name === name);
     if (!available) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
     res.setHeader('Allow', 'POST, OPTIONS');
-    error(res, 405, 'This endpoint only supports POST requests.');
+    error(res, 405, 'This endpoint only supports POST requests.', 'method_not_allowed');
 };
 
 // Display version information
@@ -71,13 +71,13 @@ router.get('/:version/asymmetric', postOnly('asymmetric'));
 router.get('/:version/avatar', (req: Request, res: Response) => {
     const avatarFn = (req.module as { avatar?: (opts: AvatarOptions) => AvatarResult }).avatar;
     if (!avatarFn) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
     const { seed, size, type, bg, format } = req.query;
     const parsedSize = size !== undefined ? parseInt(size as string, 10) : undefined;
     if (parsedSize !== undefined && isNaN(parsedSize)) {
-        error(res, 400, 'Please provide a valid size (&size={50-2000})');
+        error(res, 400, 'Please provide a valid size (&size={50-2000})', 'missing_parameter');
         return;
     }
     try {
@@ -110,7 +110,7 @@ function decimal(value: unknown): number | undefined {
 router.get('/:version/badge', (req: Request, res: Response) => {
     const badgeFn = (req.module as { badge?: (opts: BadgeOptions) => BadgeResult }).badge;
     if (!badgeFn) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
     const { label, icon, trail, start, end, ink, message, messageStart, messageEnd, messageInk } = req.query;
@@ -151,18 +151,18 @@ router.get('/:version/badge', (req: Request, res: Response) => {
 router.get('/:version/barcode', (req: Request, res: Response) => {
     const barcodeFn = (req.module as { barcode?: (opts: BarcodeOptions) => BarcodeResult }).barcode;
     if (!barcodeFn) {
-        error(res, 404, `Endpoint not available in ${req.version}.`);
+        error(res, 404, `Endpoint not available in ${req.version}.`, 'not_available_in_version');
         return;
     }
     const { data, type, width, height, format, color, bg } = req.query;
     if (!data) {
-        error(res, 400, 'Please provide data to encode (?data={string})');
+        error(res, 400, 'Please provide data to encode (?data={string})', 'missing_parameter');
         return;
     }
     const parsedWidth = width !== undefined ? parseInt(width as string, 10) : undefined;
     const parsedHeight = height !== undefined ? parseInt(height as string, 10) : undefined;
     if ((parsedWidth !== undefined && isNaN(parsedWidth)) || (parsedHeight !== undefined && isNaN(parsedHeight))) {
-        error(res, 400, 'Please provide valid dimensions (&width={px}&height={px})');
+        error(res, 400, 'Please provide valid dimensions (&width={px}&height={px})', 'missing_parameter');
         return;
     }
     try {
@@ -192,7 +192,7 @@ router.get('/:version/captcha', (req: Request, res: Response) => {
 
         const challenge = mode === 'challenge';
         if (challenge && !since(req.version, 5)) {
-            error(res, 404, `Challenge mode not available in ${req.version}.`);
+            error(res, 404, `Challenge mode not available in ${req.version}.`, 'not_available_in_version');
             return;
         }
         if (challenge && req.query.text) {
@@ -297,7 +297,7 @@ router.get('/:version/placeholder', (req: Request, res: Response) => {
         }
     ).placeholder;
     if (!placeholder) {
-        error(res, 404, `Endpoint not available in ${version}.`);
+        error(res, 404, `Endpoint not available in ${version}.`, 'not_available_in_version');
         return;
     }
 
@@ -314,7 +314,7 @@ router.get('/:version/qrcode', async (req: Request, res: Response) => {
     const { url } = req.query;
 
     if (!url) {
-        error(res, 400, 'Please provide a valid url (?url={URL})');
+        error(res, 400, 'Please provide a valid url (?url={URL})', 'missing_parameter');
         return;
     }
 

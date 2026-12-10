@@ -56,12 +56,12 @@ router.get('/health', (_req: Request, res: Response) => {
  */
 router.get('/logs', (req: Request, res: Response) => {
     if (!env.LOGS_TOKEN) {
-        error(res, 404, `Endpoint '${req.path}' does not exist.`);
+        error(res, 404, `Endpoint '${req.path}' does not exist.`, 'endpoint_not_found');
         return;
     }
 
     if (req.headers['x-logs-token'] !== env.LOGS_TOKEN) {
-        error(res, 401, 'Invalid token.');
+        error(res, 401, 'Invalid token.', 'invalid_token');
         return;
     }
 
@@ -74,7 +74,7 @@ router.get('/auth', (req: Request, res: Response) => {
     const match = getPlan(token);
 
     if (!match) {
-        error(res, 401, 'Invalid token.');
+        error(res, 401, 'Invalid token.', 'invalid_token');
         return;
     }
 
