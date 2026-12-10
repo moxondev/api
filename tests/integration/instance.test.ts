@@ -135,6 +135,15 @@ describe('GET /logs', () => {
         assert.equal(body.error, 'Invalid token.');
     });
 
+    test('does not send a Bearer challenge, the token travels in X-Logs-Token', async () => {
+        env.LOGS_TOKEN = 's3cr3t';
+        for (const headers of [undefined, { 'X-Logs-Token': 'nope' }]) {
+            const res = await fetch(`${baseUrl}/logs`, { headers });
+            assert.equal(res.status, 401);
+            assert.equal(res.headers.get('www-authenticate'), null);
+        }
+    });
+
     test('rejects a wrong token', async () => {
         env.LOGS_TOKEN = 's3cr3t';
         const { status } = await getJson('/logs', { 'X-Logs-Token': 'nope' });

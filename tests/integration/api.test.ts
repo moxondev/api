@@ -2985,6 +2985,27 @@ describe('GET /auth', () => {
         assert.equal(res.status, 401);
     });
 
+    test('an invalid token is answered with a Bearer challenge', async () => {
+        for (const path of ['/auth', '/v6/color']) {
+            const res = await fetch(`${baseUrl}${path}`, { headers: { Authorization: 'Bearer nope' } });
+            assert.equal(res.status, 401, path);
+            assert.equal(res.headers.get('www-authenticate'), 'Bearer', path);
+        }
+    });
+
+    test('the Bearer challenge is exposed to browsers', async () => {
+        const res = await fetch(`${baseUrl}/v6/color`, {
+            headers: { Authorization: 'Bearer nope', Origin: 'https://docs.example.test' },
+        });
+        assert.equal(res.status, 401);
+        assert.match(res.headers.get('access-control-expose-headers') ?? '', /(^|,)WWW-Authenticate(,|$)/);
+    });
+
+    test('no challenge is sent on a request without a token', async () => {
+        const res = await fetch(`${baseUrl}/v6/color`);
+        assert.equal(res.headers.get('www-authenticate'), null);
+    });
+
     test('never echoes the token back', async () => {
         const res = await fetch(`${baseUrl}/auth`, { headers: { Authorization: 'Bearer secret-xyz' } });
         assert.ok(!(await res.text()).includes('secret-xyz'));
