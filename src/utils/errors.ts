@@ -27,12 +27,12 @@ export class ApiError extends Error {
 
 const PARSER_CODES: Record<string, string> = {
     'entity.too.large': 'payload_too_large',
-    'entity.parse.failed': 'invalid_json',
-    'charset.unsupported': 'unsupported_charset',
-    'encoding.unsupported': 'unsupported_encoding',
-    'request.aborted': 'request_aborted',
-    'request.size.invalid': 'invalid_content_length',
-    'parameters.too.many': 'too_many_parameters',
+    'parameters.too.many': 'payload_too_large',
+    'entity.parse.failed': 'malformed_body',
+    'request.aborted': 'malformed_body',
+    'request.size.invalid': 'malformed_body',
+    'charset.unsupported': 'unsupported_media_type',
+    'encoding.unsupported': 'unsupported_media_type',
 };
 
 /**
@@ -48,13 +48,13 @@ export function parserCode(err: unknown): string | undefined {
 
 /**
  * Answers a failure with the shared error format: the status of an ApiError when it has one, a 400 otherwise,
- * and the message of the error as the description.
+ * the message of the error as the description and, from v6 on, its code.
  *
  * @param res - Express response object
  * @param err - Value thrown or rejected by a module, an endpoint or the body parser
- * @param _req - Request being answered, so the answer can follow the version it was made for
+ * @param req - Request being answered, so the answer follows the version it was made for
  */
-export function refuse(res: Response, err: unknown, _req: Request): void {
+export function refuse(res: Response, err: unknown, req: Request): void {
     const status = err instanceof ApiError && err.status !== undefined ? err.status : 400;
-    error(res, status, (err as Error).message);
+    error(res, status, (err as Error).message, err instanceof ApiError ? err.code : undefined, req);
 }
