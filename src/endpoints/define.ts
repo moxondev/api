@@ -1,6 +1,7 @@
 import type { Request } from 'express';
 
 import type * as modules from '../modules/v6.js';
+import { ApiError } from '../utils/errors.js';
 
 export type Category = 'security' | 'text' | 'images' | 'compute' | 'fakeData' | 'network' | 'realtime';
 
@@ -29,8 +30,8 @@ export interface Endpoint<P extends string = string> {
 /**
  * Error that carries the status of the answer, for the endpoints that refuse with something other than a 400.
  */
-export class HttpError extends Error {
-    status: number;
+export class HttpError extends ApiError {
+    declare status: number;
 
     /**
      * Builds the error.
@@ -39,8 +40,7 @@ export class HttpError extends Error {
      * @param message - Message sent in the body of the answer
      */
     constructor(status: number, message: string) {
-        super(message);
-        this.status = status;
+        super(message, { status });
     }
 }
 

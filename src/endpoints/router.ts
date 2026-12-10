@@ -1,8 +1,9 @@
 import { type Request, type Response, Router } from 'express';
 
+import { refuse } from '../utils/errors.js';
 import { since } from '../utils/helpers.js';
 import { error } from '../utils/response.js';
-import { type Endpoint, HttpError, Reply } from './define.js';
+import { type Endpoint, Reply } from './define.js';
 
 /**
  * Tells whether a parameter value counts as missing: an absent one, and with `required: true` an empty one too
@@ -56,16 +57,15 @@ export function build(endpoints: Endpoint[]): Router {
                 if (result instanceof Reply) res.status(result.status).jsonResponse(result.body);
                 else res.jsonResponse(result);
             };
-            const refuse = (err: unknown) =>
-                error(res, err instanceof HttpError ? err.status : 400, (err as Error).message);
+            const fail = (err: unknown) => refuse(res, err, req);
 
             // A synchronous run answers within the same tick, like the handlers written by hand did
             try {
                 const result = endpoint.run(values, req);
-                if (result instanceof Promise) result.then(respond).catch(refuse);
+                if (result instanceof Promise) result.then(respond).catch(fail);
                 else respond(result);
             } catch (err) {
-                refuse(err);
+                fail(err);
             }
         });
     }
