@@ -42,6 +42,7 @@ export function setupCors(app: Express): void {
                 'X-RateLimit-Remaining',
                 'X-RateLimit-Reset',
                 'Retry-After',
+                'Allow',
             ],
         }),
     );
