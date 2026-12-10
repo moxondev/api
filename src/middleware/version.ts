@@ -11,14 +11,14 @@ export function versionCheckMiddleware(req: Request, res: Response, next: NextFu
     req.latest = latest;
 
     if (!Object.hasOwn(versions, version)) {
-        error(res, 404, `Invalid API version (${version}).`);
+        error(res, 404, `Invalid API version (${version}).`, 'version_not_found');
         return;
     }
 
     req.module = versions[version]!.modules;
 
     if (!req.module) {
-        error(res, 404, `Module not found for version ${version}.`);
+        error(res, 404, `Module not found for version ${version}.`, 'version_not_found');
         return;
     }
 
@@ -33,7 +33,7 @@ export function endpointCheckMiddleware(req: Request, res: Response, next: NextF
     req.endpoint = endpoint;
 
     if (!endpoint) {
-        error(res, 404, `Endpoint '${endpoint}' does not exist in ${req.version}.`);
+        error(res, 404, `Endpoint '${endpoint}' does not exist in ${req.version}.`, 'endpoint_not_found');
         return;
     }
     next();

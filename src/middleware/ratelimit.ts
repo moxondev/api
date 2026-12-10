@@ -139,7 +139,7 @@ export function createRateLimiter(
         const match = getPlan(token);
         if (!match) {
             res.setHeader('WWW-Authenticate', 'Bearer');
-            error(res, 401, 'Invalid token.');
+            error(res, 401, 'Invalid token.', 'invalid_token');
             return;
         }
 
@@ -148,7 +148,7 @@ export function createRateLimiter(
         const total = budget.peek(time, Math.max(global, plan.hourly));
         if (!total.ok) {
             res.setHeader('Retry-After', total.retryAfter);
-            error(res, 429, 'Global rate limit exceeded.');
+            error(res, 429, 'Global rate limit exceeded.', 'rate_limit_global');
             return;
         }
 
@@ -159,7 +159,7 @@ export function createRateLimiter(
             res.setHeader('X-RateLimit-Limit', plan.hourly);
             res.setHeader('X-RateLimit-Remaining', Math.max(0, plan.hourly - limits.used(key, time)));
             res.setHeader('X-RateLimit-Reset', limits.peek(key, time, plan.hourly).resetAt);
-            error(res, 429, 'Too many requests, please slow down.');
+            error(res, 429, 'Too many requests, please slow down.', 'rate_limit_burst');
             return;
         }
 
@@ -171,7 +171,7 @@ export function createRateLimiter(
 
         if (!hourly.ok) {
             res.setHeader('Retry-After', hourly.retryAfter);
-            error(res, 429, `You have exceeded the limit of ${plan.hourly} requests per hour.`);
+            error(res, 429, `You have exceeded the limit of ${plan.hourly} requests per hour.`, 'rate_limit_hourly');
             return;
         }
 
@@ -179,7 +179,7 @@ export function createRateLimiter(
         const area = network ? networks.peek(network, time, plan.hourly * RATE_LIMIT_NETWORK_FACTOR) : null;
         if (area && !area.ok) {
             res.setHeader('Retry-After', area.retryAfter);
-            error(res, 429, 'Too many requests from your network.');
+            error(res, 429, 'Too many requests from your network.', 'rate_limit_network');
             return;
         }
 
