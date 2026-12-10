@@ -152,8 +152,13 @@ export function createRateLimiter(
             return;
         }
 
-        if (burst && !bursts.check(key, time, plan.burst).ok) {
-            res.setHeader('Retry-After', Math.ceil(RATE_LIMIT_WINDOW / 1000));
+        const spike = burst ? bursts.check(key, time, plan.burst) : null;
+        if (spike && !spike.ok) {
+            // The hourly quota is only read here, since a request refused for its burst is not counted in it
+            res.setHeader('Retry-After', spike.retryAfter);
+            res.setHeader('X-RateLimit-Limit', plan.hourly);
+            res.setHeader('X-RateLimit-Remaining', Math.max(0, plan.hourly - limits.used(key, time)));
+            res.setHeader('X-RateLimit-Reset', limits.peek(key, time, plan.hourly).resetAt);
             error(res, 429, 'Too many requests, please slow down.');
             return;
         }
