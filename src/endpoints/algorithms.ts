@@ -9,7 +9,9 @@ export default define({
     category: 'compute',
     params: {
         method: {
+            required: true,
             type: 'string',
+            missing: 'Please provide a valid algorithm (?method={algorithm})',
             options: [
                 'anagram',
                 'bubblesort',

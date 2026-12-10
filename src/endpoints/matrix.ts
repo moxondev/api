@@ -10,7 +10,10 @@ export default define({
     since: 5,
     params: {
         operation: {
+            required: true,
             type: 'string',
+            missing:
+                'Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)',
             options: ['add', 'subtract', 'multiply', 'scalar', 'transpose', 'determinant', 'inverse', 'identity'],
         },
         matrix: { type: 'array' },
