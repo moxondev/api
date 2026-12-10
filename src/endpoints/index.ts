@@ -5,6 +5,7 @@ import asymmetric from './asymmetric.js';
 import base from './base.js';
 import caseConvert from './case.js';
 import color from './color.js';
+import contrast from './contrast.js';
 import convert from './convert.js';
 import credit from './credit.js';
 import cron from './cron.js';
@@ -50,6 +51,7 @@ export const endpoints: Endpoint[] = [
     base,
     caseConvert,
     color,
+    contrast,
     convert,
     credit,
     cron,
