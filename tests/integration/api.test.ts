@@ -3670,3 +3670,67 @@ describe('Error codes', () => {
         }
     });
 });
+
+describe('Missing against unknown option', () => {
+    const algorithm = 'Please provide a valid algorithm (?method={algorithm})';
+    const operation =
+        'Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)';
+    const type = 'Please provide a valid type (?type={luhn|iban|email})';
+
+    test('an absent option answers the same message with missing_parameter on v6', async () => {
+        const method = await getJson('/v6/algorithms?value=10');
+        assert.deepEqual(method.body, {
+            message: 'Bad Request',
+            error: algorithm,
+            status: 400,
+            code: 'missing_parameter',
+        });
+
+        const op = await sendJson('POST', '/v6/matrix', { matrix: [[1]] });
+        assert.equal(op.status, 400);
+        assert.deepEqual(op.body, { message: 'Bad Request', error: operation, status: 400, code: 'missing_parameter' });
+
+        const kind = await getJson('/v6/validate?value=abc');
+        assert.deepEqual(kind.body, { message: 'Bad Request', error: type, status: 400, code: 'missing_parameter' });
+    });
+
+    test('an unknown option answers the same message with invalid_parameter on v6', async () => {
+        const method = await getJson('/v6/algorithms?method=nope&value=10');
+        assert.deepEqual(method.body, {
+            message: 'Bad Request',
+            error: algorithm,
+            status: 400,
+            code: 'invalid_parameter',
+        });
+
+        const op = await sendJson('POST', '/v6/matrix', { operation: 'nope', matrix: [[1]] });
+        assert.equal(op.status, 400);
+        assert.deepEqual(op.body, { message: 'Bad Request', error: operation, status: 400, code: 'invalid_parameter' });
+
+        const kind = await getJson('/v6/validate?type=nope&value=abc');
+        assert.deepEqual(kind.body, { message: 'Bad Request', error: type, status: 400, code: 'invalid_parameter' });
+    });
+
+    test('an unknown type is still reported before an absent value on v6', async () => {
+        const kind = await getJson('/v6/validate?type=nope');
+        assert.equal(kind.body.error, type);
+        assert.equal(kind.body.code, 'invalid_parameter');
+
+        const value = await getJson('/v6/validate?type=luhn');
+        assert.equal(value.body.error, 'Please provide a value (&value={value})');
+    });
+
+    test('v4 and v5 keep the same messages without a code', async () => {
+        const answers = [
+            [(await getJson('/v4/algorithms?value=10')).body, algorithm],
+            [(await getJson('/v4/algorithms?method=nope')).body, algorithm],
+            [(await getJson('/v5/validate?value=abc')).body, type],
+            [(await getJson('/v5/validate?type=nope&value=abc')).body, type],
+            [(await sendJson('POST', '/v5/matrix', { matrix: [[1]] })).body, operation],
+            [(await sendJson('POST', '/v5/matrix', { operation: 'nope' })).body, operation],
+        ] as const;
+        for (const [body, message] of answers) {
+            assert.deepEqual(body, { message: 'Bad Request', error: message, status: 400 });
+        }
+    });
+});

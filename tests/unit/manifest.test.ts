@@ -48,4 +48,18 @@ describe('manifest', () => {
         assert.equal(hash.params.text?.required, true);
         assert.deepEqual(hash.params.encoding?.options, ['hex', 'base64']);
     });
+
+    test('flags the option parameters that answer missing before an unknown option', () => {
+        const flagged: Record<string, string> = {
+            algorithms: 'method',
+            matrix: 'operation',
+            validate: 'type',
+        };
+        for (const [name, param] of Object.entries(flagged)) {
+            const entry = manifest.find((e) => e.name === name)?.params[param];
+            assert.equal(entry?.required, true, `${name}.${param} is required`);
+            assert.match(entry?.missing ?? '', /^Please provide a valid /, `${name}.${param} has a missing text`);
+        }
+        assert.equal(manifest.find((e) => e.name === 'validate')?.params.value?.required, undefined);
+    });
 });
