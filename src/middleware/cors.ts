@@ -9,9 +9,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 /**
- * Applies the proxy setting, the security headers, CORS and the robots.txt route.
+ * Applies the proxy setting, the security and indexing headers, CORS and the robots.txt route.
  *
- * The security headers come first so that every response carries them,
+ * The security headers and X-Robots-Tag come first so that every response carries them,
  * preflights and errors included. Body parsing is mounted separately by
  * setupParsers, after the rate limiter.
  *
@@ -28,6 +28,7 @@ export function setupCors(app: Express): void {
     app.use((_req, res, next) => {
         res.setHeader('X-Content-Type-Options', 'nosniff');
         res.setHeader('X-Frame-Options', 'DENY');
+        res.setHeader('X-Robots-Tag', 'noindex');
         next();
     });
 
