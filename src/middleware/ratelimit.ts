@@ -138,6 +138,7 @@ export function createRateLimiter(
 
         const match = getPlan(token);
         if (!match) {
+            res.setHeader('WWW-Authenticate', 'Bearer');
             error(res, 401, 'Invalid token.');
             return;
         }
