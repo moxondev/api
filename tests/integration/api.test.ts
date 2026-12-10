@@ -761,6 +761,30 @@ describe('Security headers', () => {
     });
 });
 
+describe('Allow header on 405', () => {
+    test('a GET on a POST-only endpoint lists the accepted methods', async () => {
+        for (const path of ['/v5/jwt', '/v6/jwt', '/v6/levenshtein?str1=a&str2=b']) {
+            const res = await fetch(`${baseUrl}${path}`);
+            assert.equal(res.status, 405, path);
+            assert.equal(res.headers.get('allow'), 'POST, OPTIONS', path);
+            const body = (await res.json()) as Record<string, unknown>;
+            assert.equal(body.error, 'This endpoint only supports POST requests.', path);
+        }
+    });
+
+    test('no Allow header is sent when the endpoint does not exist in the version', async () => {
+        const res = await fetch(`${baseUrl}/v6/hyperplanning`);
+        assert.equal(res.status, 404);
+        assert.equal(res.headers.get('allow'), null);
+    });
+
+    test('Allow is exposed to browsers', async () => {
+        const res = await fetch(`${baseUrl}/v6/jwt`, { headers: { Origin: 'https://docs.example.test' } });
+        assert.equal(res.status, 405);
+        assert.match(res.headers.get('access-control-expose-headers') ?? '', /(^|,)Allow(,|$)/);
+    });
+});
+
 describe('Payload size limit', () => {
     test('body > 10kb returns 413', async () => {
         const res = await fetch(`${baseUrl}/v4/hash`, {
