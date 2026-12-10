@@ -20,6 +20,7 @@ const postOnly = (name: string) => (req: Request, res: Response) => {
         error(res, 404, `Endpoint not available in ${req.version}.`);
         return;
     }
+    res.setHeader('Allow', 'POST, OPTIONS');
     error(res, 405, 'This endpoint only supports POST requests.');
 };
 
