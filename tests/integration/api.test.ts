@@ -904,20 +904,20 @@ describe('Body-parser errors through the error handler', () => {
         assert.equal(body.error, 'request entity too large');
     });
 
-    test('an unsupported charset answers 415 under the generic title', async () => {
+    test('an unsupported charset answers 415 under its own title', async () => {
         const res = await post('{}', { 'Content-Type': 'application/json; charset=koi8-r' });
         assert.equal(res.status, 415);
         const body = (await res.json()) as Record<string, unknown>;
-        assert.equal(body.message, 'Error');
+        assert.equal(body.message, 'Unsupported Media Type');
         assert.equal(body.status, 415);
         assert.equal(body.error, 'unsupported charset "KOI8-R"');
     });
 
-    test('an unsupported content encoding answers 415 under the generic title', async () => {
+    test('an unsupported content encoding answers 415 under its own title', async () => {
         const res = await post('{}', { 'Content-Type': 'application/json', 'Content-Encoding': 'compress' });
         assert.equal(res.status, 415);
         const body = (await res.json()) as Record<string, unknown>;
-        assert.equal(body.message, 'Error');
+        assert.equal(body.message, 'Unsupported Media Type');
         assert.equal(body.status, 415);
         assert.equal(body.error, 'unsupported content encoding "compress"');
     });

@@ -174,13 +174,22 @@ describe('errorHandler body-parser errors', () => {
         });
     });
 
-    test('an unsupported charset keeps its parser message under 415 with the fallback title', () => {
+    test('an unsupported charset keeps its parser message under 415 with its own title', () => {
         const sent = run(failure('unsupported charset "UTF-16"', 415));
         assert.deepEqual(sent.body, {
-            message: 'Error',
+            message: 'Unsupported Media Type',
             error: 'unsupported charset "UTF-16"',
             status: 415,
         });
+    });
+
+    test('the type of a parser error does not reach the body yet', () => {
+        const types = ['entity.too.large', 'entity.parse.failed', 'charset.unsupported', 'encoding.unsupported'];
+        for (const type of types) {
+            const err = failure('x', 400);
+            (err as { type?: string }).type = type;
+            assert.deepEqual(Object.keys(run(err).body), ['message', 'error', 'status'], type);
+        }
     });
 });
 
@@ -189,11 +198,18 @@ describe('errorHandler status titles', () => {
         const titles: Record<number, string> = {
             400: 'Bad Request',
             401: 'Unauthorized',
+            403: 'Forbidden',
             404: 'Not Found',
             405: 'Method Not Allowed',
+            409: 'Conflict',
             413: 'Payload Too Large',
+            415: 'Unsupported Media Type',
+            422: 'Unprocessable Entity',
             429: 'Too Many Requests',
             500: 'Internal Server Error',
+            502: 'Bad Gateway',
+            503: 'Service Unavailable',
+            504: 'Gateway Timeout',
         };
         for (const [status, title] of Object.entries(titles)) {
             assert.equal(run(failure('x', Number(status))).body.message, title, status);
@@ -201,7 +217,7 @@ describe('errorHandler status titles', () => {
     });
 
     test('falls back to a generic title for a status outside the table', () => {
-        for (const status of [402, 403, 408, 415, 418, 422, 503, 599]) {
+        for (const status of [402, 408, 418, 507, 599]) {
             const sent = run(failure('x', status));
             assert.equal(sent.status, status);
             assert.equal(sent.body.message, 'Error', String(status));
