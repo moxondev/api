@@ -245,6 +245,10 @@ const v6 = {
                 name: 'captcha',
                 path: '/captcha(&mode={challenge|image}&text={text}&length={n}&width={px}&height={px}&noise={low|medium|high}&bg={hex}&color={hex})',
             },
+            {
+                name: 'contrast',
+                path: '/contrast?fg={hex}&bg={hex}',
+            },
         ],
     ),
     post: merge(
