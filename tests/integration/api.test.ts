@@ -823,6 +823,7 @@ describe('405 matrix on POST-only endpoints', () => {
                         message: 'Method Not Allowed',
                         error: 'This endpoint only supports POST requests.',
                         status: 405,
+                        ...(version === 'v6' && { code: 'method_not_allowed' }),
                     },
                     label,
                 );
@@ -841,6 +842,7 @@ describe('405 matrix on POST-only endpoints', () => {
                         message: 'Not Found',
                         error: `Endpoint not available in ${version}.`,
                         status: 404,
+                        ...(version === 'v6' && { code: 'not_available_in_version' }),
                     },
                     label,
                 );
@@ -856,6 +858,7 @@ describe('405 matrix on POST-only endpoints', () => {
                 assert.equal(res.headers.get('allow'), null, `${version}/${name}`);
                 const body = (await res.json()) as Record<string, unknown>;
                 assert.equal(body.error, `Endpoint '/${version}/${name}' does not exist.`);
+                assert.equal(body.code, version === 'v6' ? 'endpoint_not_found' : undefined, `${version}/${name}`);
             }
         }
     });
@@ -883,7 +886,8 @@ describe('Body-parser errors through the error handler', () => {
         assert.equal(body.message, 'Bad Request');
         assert.equal(body.status, 400);
         assert.match(String(body.error), /JSON/);
-        assert.deepEqual(Object.keys(body), ['message', 'error', 'status']);
+        assert.deepEqual(Object.keys(body), ['message', 'error', 'status', 'code']);
+        assert.equal(body.code, 'malformed_body');
     });
 
     test('a JSON body over 10 KB answers 413 with the parser message', async () => {
@@ -893,6 +897,7 @@ describe('Body-parser errors through the error handler', () => {
             message: 'Payload Too Large',
             error: 'request entity too large',
             status: 413,
+            code: 'payload_too_large',
         });
     });
 
@@ -911,6 +916,7 @@ describe('Body-parser errors through the error handler', () => {
         assert.equal(body.message, 'Unsupported Media Type');
         assert.equal(body.status, 415);
         assert.equal(body.error, 'unsupported charset "KOI8-R"');
+        assert.equal(body.code, 'unsupported_media_type');
     });
 
     test('an unsupported content encoding answers 415 under its own title', async () => {
@@ -920,6 +926,7 @@ describe('Body-parser errors through the error handler', () => {
         assert.equal(body.message, 'Unsupported Media Type');
         assert.equal(body.status, 415);
         assert.equal(body.error, 'unsupported content encoding "compress"');
+        assert.equal(body.code, 'unsupported_media_type');
     });
 
     test('the answer keeps the JSON content type', async () => {
@@ -947,9 +954,18 @@ describe('Tic-tac-toe game errors', () => {
         return { status: res.status, body: (await res.json()) as Record<string, unknown> };
     };
 
-    const expectBadRequest = (answer: { status: number; body: Record<string, unknown> }, error: string): void => {
+    const expectBadRequest = (
+        answer: { status: number; body: Record<string, unknown> },
+        error: string,
+        version: string,
+    ): void => {
         assert.equal(answer.status, 400);
-        assert.deepEqual(answer.body, { message: 'Bad Request', error, status: 400 });
+        assert.deepEqual(answer.body, {
+            message: 'Bad Request',
+            error,
+            status: 400,
+            ...(version === 'v6' && { code: 'invalid_parameter' }),
+        });
     };
 
     for (const version of ['v4', 'v5', 'v6']) {
@@ -958,7 +974,7 @@ describe('Tic-tac-toe game errors', () => {
             const [alice, bob, carol] = ['alice', 'bob', 'carol'].map((n) => `${n}-${id}`);
             assert.equal((await play(version, alice!, id, '1-1')).status, 200);
             assert.equal((await play(version, bob!, id, '2-2')).status, 200);
-            expectBadRequest(await play(version, carol!, id, '3-3'), 'Game is full, you can only watch.');
+            expectBadRequest(await play(version, carol!, id, '3-3'), 'Game is full, you can only watch.', version);
         });
 
         test(`${version}: a move already made is refused`, async () => {
@@ -968,6 +984,7 @@ describe('Tic-tac-toe game errors', () => {
             expectBadRequest(
                 await play(version, bob!, id, '1-1'),
                 'Move already made. Please choose a different move.',
+                version,
             );
         });
     }
@@ -1022,7 +1039,11 @@ describe('Tic-tac-toe game errors', () => {
                 assert.equal(refused.body.message, 'Bad Request');
                 assert.equal(refused.body.status, 400);
                 assert.match(String(refused.body.error), /^Rate limit exceeded\. Try again in \d+ seconds\.$/);
-                assert.deepEqual(Object.keys(refused.body), ['message', 'error', 'status']);
+                assert.deepEqual(
+                    Object.keys(refused.body),
+                    version === 'v6' ? ['message', 'error', 'status', 'code'] : ['message', 'error', 'status'],
+                );
+                assert.equal(refused.body.code, version === 'v6' ? 'invalid_parameter' : undefined);
             });
         }
 
@@ -1247,7 +1268,7 @@ describe('GET /v6/cron', () => {
         const v4 = await getJson('/v4/cron?expr=60%20*%20*%20*%20*');
         const v6 = await getJson('/v6/cron?expr=60%20*%20*%20*%20*');
         assert.equal(v6.status, 400);
-        assert.deepEqual(v6.body, v4.body);
+        assert.deepEqual(v6.body, { ...v4.body, code: 'invalid_parameter' });
     });
 });
 
@@ -3191,7 +3212,7 @@ describe('API v6', () => {
         const v5 = await sendJson('POST', '/v5/hyperplanning', { url: 'https://127.0.0.1/a.ics' });
         assert.equal(v6.status, 400);
         assert.equal(v6.body.error, 'Access to private/internal hosts is not allowed.');
-        assert.deepEqual(v6, v5);
+        assert.deepEqual(v6, { ...v5, body: { ...v5.body, code: 'invalid_parameter' } });
         assert.equal((await getJson('/v6/hyperplanning')).status, 404);
     });
 
@@ -3420,5 +3441,153 @@ describe('Middleware order', () => {
         assert.equal(res.headers.get('x-ratelimit-limit'), null);
         assert.equal(res.headers.get('x-ratelimit-remaining'), null);
         assert.equal(await res.text(), '');
+    });
+});
+
+describe('Error codes', () => {
+    const get = async (path: string, headers: Record<string, string> = {}): Promise<Record<string, unknown>> => {
+        const res = await fetch(`${baseUrl}${path}`, { headers });
+        return (await res.json()) as Record<string, unknown>;
+    };
+
+    test('a missing parameter of a declared endpoint answers missing_parameter on v6', async () => {
+        const body = await get('/v6/case');
+        assert.deepEqual(body, {
+            message: 'Bad Request',
+            error: 'Please provide a text (?text={text})',
+            status: 400,
+            code: 'missing_parameter',
+        });
+    });
+
+    test('a missing parameter of a hand-written route answers missing_parameter on v6', async () => {
+        const play = await sendJson('POST', '/v6/tic-tac-toe/play', {});
+        assert.equal(play.status, 400);
+        assert.equal(play.body.error, 'Please provide a username (?username={username})');
+        assert.equal(play.body.code, 'missing_parameter');
+
+        const token = await sendJson('POST', '/v6/jwt', {});
+        assert.equal(token.status, 400);
+        assert.equal(token.body.code, 'missing_parameter');
+
+        const size = await get('/v6/avatar?size=abc');
+        assert.equal(size.code, 'missing_parameter');
+    });
+
+    test('any other 400 answers invalid_parameter on v6', async () => {
+        const body = await get('/v6/cron?expr=60%20*%20*%20*%20*');
+        assert.equal(body.status, 400);
+        assert.equal(body.code, 'invalid_parameter');
+        const hash = await sendJson('POST', '/v6/hash', { text: 'a', method: 'nope' });
+        assert.equal(hash.status, 400);
+        assert.equal(hash.body.code, 'invalid_parameter');
+    });
+
+    test('an unknown bearer token answers invalid_token on v6', async () => {
+        const headers = { Authorization: 'Bearer nope' };
+        assert.deepEqual(await get('/v6/color', headers), {
+            message: 'Unauthorized',
+            error: 'Invalid token.',
+            status: 401,
+            code: 'invalid_token',
+        });
+        assert.equal((await get('/auth', headers)).code, 'invalid_token');
+    });
+
+    test('an unknown version answers version_not_found', async () => {
+        for (const path of ['/v9/color', '/v3/color', '/constructor/color']) {
+            const body = await get(path);
+            assert.equal(body.status, 404, path);
+            assert.equal(body.code, 'version_not_found', path);
+        }
+        assert.deepEqual(await get('/v9/color'), {
+            message: 'Not Found',
+            error: 'Invalid API version (v9).',
+            status: 404,
+            code: 'version_not_found',
+        });
+    });
+
+    test('an unknown path answers endpoint_not_found', async () => {
+        assert.deepEqual(await get('/v6/nope'), {
+            message: 'Not Found',
+            error: "Endpoint '/v6/nope' does not exist.",
+            status: 404,
+            code: 'endpoint_not_found',
+        });
+    });
+
+    test('an endpoint outside the version answers not_available_in_version on v6', async () => {
+        assert.deepEqual(await get('/v6/hyperplanning'), {
+            message: 'Not Found',
+            error: 'Endpoint not available in v6.',
+            status: 404,
+            code: 'not_available_in_version',
+        });
+        assert.equal(
+            (await sendJson('POST', '/v6/tic-tac-toe', { username: 'a' })).body.code,
+            'not_available_in_version',
+        );
+        assert.equal((await sendJson('DELETE', '/v6/tic-tac-toe/g', {})).body.code, 'not_available_in_version');
+        assert.equal((await sendJson('PATCH', '/v6/tic-tac-toe/g', {})).body.code, 'not_available_in_version');
+    });
+
+    test('a GET on a POST-only endpoint answers method_not_allowed on v6', async () => {
+        assert.equal((await get('/v6/jwt')).code, 'method_not_allowed');
+        assert.equal((await get('/v6/levenshtein')).code, 'method_not_allowed');
+    });
+
+    test('the body parser failures answer their code on v6', async () => {
+        const post = async (body: string, headers: Record<string, string>): Promise<Record<string, unknown>> => {
+            const res = await fetch(`${baseUrl}/v6/hash`, { method: 'POST', headers, body });
+            return (await res.json()) as Record<string, unknown>;
+        };
+        assert.equal((await post('{bad', { 'Content-Type': 'application/json' })).code, 'malformed_body');
+        assert.equal(
+            (await post(JSON.stringify({ text: 'a'.repeat(20_000) }), { 'Content-Type': 'application/json' })).code,
+            'payload_too_large',
+        );
+        assert.equal(
+            (await post('{}', { 'Content-Type': 'application/json; charset=koi8-r' })).code,
+            'unsupported_media_type',
+        );
+    });
+
+    test('the failures of v4 and v5 carry no code, with the keys they always had', async () => {
+        const paths: [string, string, Record<string, unknown> | undefined, Record<string, string>?][] = [
+            ['GET', '/case', undefined],
+            ['GET', '/cron?expr=60%20*%20*%20*%20*', undefined],
+            ['GET', '/nope', undefined],
+            ['GET', '/jwt', undefined],
+            ['GET', '/hash', undefined],
+            ['GET', '/color', undefined, { Authorization: 'Bearer nope' }],
+            ['POST', '/tic-tac-toe', {}],
+            ['POST', '/hash', { text: 'a', method: 'nope' }],
+            ['POST', '/hyperplanning', { url: 'https://127.0.0.1/a.ics' }],
+        ];
+        for (const version of ['v4', 'v5']) {
+            for (const [method, path, payload, headers] of paths) {
+                const res = await fetch(`${baseUrl}/${version}${path}`, {
+                    method,
+                    headers: { 'Content-Type': 'application/json', ...headers },
+                    ...(payload && { body: JSON.stringify(payload) }),
+                });
+                assert.ok(res.status >= 400, `${version}${path}`);
+                const body = (await res.json()) as Record<string, unknown>;
+                assert.deepEqual(Object.keys(body), ['message', 'error', 'status'], `${version}${path}`);
+            }
+        }
+    });
+
+    test('the body parser failures of v4 and v5 carry no code', async () => {
+        for (const version of ['v4', 'v5']) {
+            const res = await fetch(`${baseUrl}/${version}/hash`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: '{bad',
+            });
+            assert.equal(res.status, 400);
+            assert.deepEqual(Object.keys((await res.json()) as object), ['message', 'error', 'status']);
+        }
     });
 });

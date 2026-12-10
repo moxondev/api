@@ -114,6 +114,7 @@ describe('GET /logs', () => {
         const { status, body } = await getJson('/logs');
         assert.equal(status, 404);
         assert.equal(body.error, "Endpoint '/logs' does not exist.");
+        assert.equal(body.code, 'endpoint_not_found');
     });
 
     test('is left out of the root index while no token is configured', async () => {
@@ -133,6 +134,7 @@ describe('GET /logs', () => {
         const { status, body } = await getJson('/logs');
         assert.equal(status, 401);
         assert.equal(body.error, 'Invalid token.');
+        assert.equal(body.code, 'invalid_token');
     });
 
     test('does not send a Bearer challenge, the token travels in X-Logs-Token', async () => {

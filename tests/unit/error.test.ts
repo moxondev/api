@@ -17,9 +17,10 @@ interface Sent {
  *
  * @param err - Error handed to the handler
  * @param withJsonResponse - Whether the response carries the jsonResponse helper
+ * @param req - Request being answered, an empty one by default
  * @returns The status, headers and parsed body that were sent, and which path sent them
  */
-function run(err: Error & { status?: number }, withJsonResponse = false): Sent {
+function run(err: Error & { status?: number }, withJsonResponse = false, req: object = {}): Sent {
     const sent: Sent = { status: 0, headers: {}, body: {}, through: 'send' };
     const res = {
         status(code: number) {
@@ -46,7 +47,7 @@ function run(err: Error & { status?: number }, withJsonResponse = false): Sent {
     const original = console.error;
     console.error = () => {};
     try {
-        errorHandler(err, {} as Request, res as unknown as Response, (() => {}) as NextFunction);
+        errorHandler(err, req as Request, res as unknown as Response, (() => {}) as NextFunction);
     } finally {
         console.error = original;
     }
@@ -79,7 +80,12 @@ describe('errorHandler status', () => {
     test('answers 500 when the error has no status', () => {
         const sent = run(failure('Boom'));
         assert.equal(sent.status, 500);
-        assert.deepEqual(sent.body, { message: 'Internal Server Error', error: 'Boom', status: 500 });
+        assert.deepEqual(sent.body, {
+            message: 'Internal Server Error',
+            error: 'Boom',
+            status: 500,
+            code: 'internal_error',
+        });
     });
 
     test('answers 500 when the status is outside 400-599', () => {
@@ -102,6 +108,7 @@ describe('errorHandler status', () => {
         const sent = run(failure('Boom', 404), true);
         assert.equal(sent.through, 'jsonResponse');
         assert.equal(sent.status, 404);
+        assert.equal(sent.body.code, undefined);
         assert.deepEqual(sent.body, { message: 'Not Found', error: 'Boom', status: 404 });
     });
 
@@ -162,7 +169,7 @@ describe('errorHandler body-parser errors', () => {
     test('a malformed JSON body keeps its parser message under 400', () => {
         const message = "Expected property name or '}' in JSON at position 1 (line 1 column 2)";
         const sent = run(failure(message, 400));
-        assert.deepEqual(sent.body, { message: 'Bad Request', error: message, status: 400 });
+        assert.deepEqual(sent.body, { message: 'Bad Request', error: message, status: 400, code: 'invalid_parameter' });
     });
 
     test('an oversized body keeps its parser message under 413', () => {
@@ -183,12 +190,57 @@ describe('errorHandler body-parser errors', () => {
         });
     });
 
-    test('the type of a parser error does not reach the body yet', () => {
-        const types = ['entity.too.large', 'entity.parse.failed', 'charset.unsupported', 'encoding.unsupported'];
-        for (const type of types) {
-            const err = failure('x', 400);
+    test('names the code of a parser error from its type', () => {
+        const codes: Record<string, [number, string]> = {
+            'entity.too.large': [413, 'payload_too_large'],
+            'parameters.too.many': [413, 'payload_too_large'],
+            'entity.parse.failed': [400, 'malformed_body'],
+            'request.aborted': [400, 'malformed_body'],
+            'request.size.invalid': [400, 'malformed_body'],
+            'charset.unsupported': [415, 'unsupported_media_type'],
+            'encoding.unsupported': [415, 'unsupported_media_type'],
+        };
+        for (const [type, [status, code]] of Object.entries(codes)) {
+            const err = failure('x', status);
             (err as { type?: string }).type = type;
-            assert.deepEqual(Object.keys(run(err).body), ['message', 'error', 'status'], type);
+            const sent = run(err, false, { originalUrl: '/v6/jwt' });
+            assert.deepEqual(Object.keys(sent.body), ['message', 'error', 'status', 'code'], type);
+            assert.equal(sent.body.code, code, type);
+            assert.equal(sent.body.status, status, type);
+        }
+    });
+
+    test('keeps the type itself out of the body', () => {
+        const err = failure('x', 400);
+        (err as { type?: string }).type = 'entity.parse.failed';
+        assert.equal(JSON.stringify(run(err).body).includes('entity.parse.failed'), false);
+    });
+
+    test('sends no code for a parser status without a type', () => {
+        assert.equal(run(failure('request entity too large', 413)).body.code, undefined);
+        assert.equal(run(failure('unsupported charset "UTF-16"', 415)).body.code, undefined);
+    });
+
+    test('sends no code on a frozen version', () => {
+        for (const url of ['/v4/jwt', '/v5/jwt?x=1']) {
+            const err = failure('x', 400);
+            (err as { type?: string }).type = 'entity.parse.failed';
+            assert.deepEqual(run(err, false, { originalUrl: url }).body, {
+                message: 'Bad Request',
+                error: 'x',
+                status: 400,
+            });
+            assert.deepEqual(Object.keys(run(failure('Boom'), false, { originalUrl: url }).body), [
+                'message',
+                'error',
+                'status',
+            ]);
+        }
+    });
+
+    test('sends the code of the 500 on v6 and when the version is unknown', () => {
+        for (const url of ['/v6/jwt', '/v9/jwt', '/health', undefined]) {
+            assert.equal(run(failure('Boom'), false, { originalUrl: url }).body.code, 'internal_error', String(url));
         }
     });
 });

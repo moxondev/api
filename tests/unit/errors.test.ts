@@ -10,9 +10,10 @@ import { ApiError, parserCode, refuse } from '../../src/utils/errors.js';
  * Runs refuse against a minimal response and collects what it sent.
  *
  * @param err - Value handed to refuse
+ * @param req - Request being answered, an empty one by default
  * @returns The status and the parsed body that were sent
  */
-function run(err: unknown): { status: number; body: Record<string, unknown> } {
+function run(err: unknown, req: object = {}): { status: number; body: Record<string, unknown> } {
     const sent = { status: 0, body: {} as Record<string, unknown> };
     const res = {
         status(code: number) {
@@ -27,7 +28,7 @@ function run(err: unknown): { status: number; body: Record<string, unknown> } {
             return res;
         },
     };
-    refuse(res as unknown as Response, err, {} as Request);
+    refuse(res as unknown as Response, err, req as Request);
     return sent;
 }
 
@@ -69,9 +70,12 @@ describe('HttpError', () => {
 describe('parserCode', () => {
     test('names the failures of the body parser by their type', () => {
         assert.equal(parserCode({ type: 'entity.too.large' }), 'payload_too_large');
-        assert.equal(parserCode({ type: 'entity.parse.failed' }), 'invalid_json');
-        assert.equal(parserCode({ type: 'charset.unsupported' }), 'unsupported_charset');
-        assert.equal(parserCode({ type: 'encoding.unsupported' }), 'unsupported_encoding');
+        assert.equal(parserCode({ type: 'parameters.too.many' }), 'payload_too_large');
+        assert.equal(parserCode({ type: 'entity.parse.failed' }), 'malformed_body');
+        assert.equal(parserCode({ type: 'request.aborted' }), 'malformed_body');
+        assert.equal(parserCode({ type: 'request.size.invalid' }), 'malformed_body');
+        assert.equal(parserCode({ type: 'charset.unsupported' }), 'unsupported_media_type');
+        assert.equal(parserCode({ type: 'encoding.unsupported' }), 'unsupported_media_type');
     });
 
     test('gives nothing for any other value', () => {
@@ -88,7 +92,12 @@ describe('refuse', () => {
     test('answers a plain error with a 400 and its message', () => {
         const sent = run(new Error('Bad input'));
         assert.equal(sent.status, 400);
-        assert.deepEqual(sent.body, { message: 'Bad Request', error: 'Bad input', status: 400 });
+        assert.deepEqual(sent.body, {
+            message: 'Bad Request',
+            error: 'Bad input',
+            status: 400,
+            code: 'invalid_parameter',
+        });
     });
 
     test('answers an ApiError without a status with a 400', () => {
@@ -100,6 +109,7 @@ describe('refuse', () => {
             message: 'Service Unavailable',
             error: 'Busy',
             status: 503,
+            code: 'busy',
         });
         assert.equal(run(new HttpError(409, 'Taken')).status, 409);
     });
@@ -109,8 +119,65 @@ describe('refuse', () => {
         assert.equal(run(err).status, 400);
     });
 
-    test('does not send the code in the body yet', () => {
+    test('sends the code of an ApiError as it is, whatever its status', () => {
+        const sent = run(new ApiError('Missing', { status: 400, code: 'missing_parameter' }));
+        assert.deepEqual(sent.body, {
+            message: 'Bad Request',
+            error: 'Missing',
+            status: 400,
+            code: 'missing_parameter',
+        });
+        assert.equal(
+            run(new ApiError('Gone', { status: 404, code: 'endpoint_not_found' })).body.code,
+            'endpoint_not_found',
+        );
+    });
+
+    test('sends invalid_parameter for a 400 without a code and internal_error for a 500', () => {
+        assert.equal(run(new ApiError('Bad input')).body.code, 'invalid_parameter');
+        assert.equal(run(new ApiError('Bad input', { status: 400 })).body.code, 'invalid_parameter');
+        assert.equal(run(new ApiError('Broken', { status: 500 })).body.code, 'internal_error');
+    });
+
+    test('sends no code for another status without one', () => {
+        assert.equal('code' in run(new HttpError(409, 'Taken')).body, false);
+        assert.equal('code' in run(new ApiError('Busy', { status: 503 })).body, false);
+    });
+
+    test('ignores the code of an error that is not an ApiError', () => {
+        const err = Object.assign(new Error('Odd'), { code: 'ENOENT' });
+        assert.equal(run(err).body.code, 'invalid_parameter');
+    });
+
+    test('keeps the retry delay out of the body', () => {
         const sent = run(new ApiError('Busy', { status: 503, code: 'busy', retryAfter: 3 }));
-        assert.deepEqual(Object.keys(sent.body), ['message', 'error', 'status']);
+        assert.deepEqual(Object.keys(sent.body), ['message', 'error', 'status', 'code']);
+    });
+
+    test('sends no code on a frozen version', () => {
+        for (const version of ['v4', 'v5']) {
+            const req = { version };
+            assert.deepEqual(run(new Error('Bad input'), req).body, {
+                message: 'Bad Request',
+                error: 'Bad input',
+                status: 400,
+            });
+            assert.equal('code' in run(new ApiError('Busy', { status: 503, code: 'busy' }), req).body, false);
+        }
+    });
+
+    test('sends the code on v6, on a later version and on an unknown one', () => {
+        for (const req of [{ version: 'v6' }, { version: 'v7' }, { version: 'v3' }, { version: 'constructor' }, {}]) {
+            assert.equal(run(new Error('Bad input'), req).body.code, 'invalid_parameter', JSON.stringify(req));
+        }
+    });
+
+    test('finds the version in the URL while the version middleware has not run', () => {
+        assert.equal('code' in run(new Error('x'), { originalUrl: '/v4/jwt' }).body, false);
+        assert.equal('code' in run(new Error('x'), { originalUrl: '/v5' }).body, false);
+        assert.equal('code' in run(new Error('x'), { originalUrl: '/v%34/jwt?a=/v6' }).body, false);
+        assert.equal(run(new Error('x'), { originalUrl: '/v6/jwt' }).body.code, 'invalid_parameter');
+        assert.equal(run(new Error('x'), { originalUrl: '/auth' }).body.code, 'invalid_parameter');
+        assert.equal(run(new Error('x'), { originalUrl: '/%E0%A4%A' }).body.code, 'invalid_parameter');
     });
 });
