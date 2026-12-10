@@ -3131,4 +3131,14 @@ describe('Middleware order', () => {
         assert.equal(res.headers.get('x-frame-options'), 'DENY');
         assert.equal(res.headers.get('x-ratelimit-limit'), null);
     });
+
+    test('favicon.ico answers an empty 204 outside the limiter', async () => {
+        const res = await fetch(`${baseUrl}/favicon.ico`);
+        assert.equal(res.status, 204);
+        assert.equal(res.headers.get('cache-control'), 'public, max-age=86400');
+        assert.equal(res.headers.get('x-robots-tag'), 'noindex');
+        assert.equal(res.headers.get('x-ratelimit-limit'), null);
+        assert.equal(res.headers.get('x-ratelimit-remaining'), null);
+        assert.equal(await res.text(), '');
+    });
 });
