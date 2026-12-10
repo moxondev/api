@@ -3038,6 +3038,14 @@ describe('Route hardening (5.4.0 fixes)', () => {
         }
     });
 
+    test('inherited object keys are not treated as API versions', async () => {
+        for (const version of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+            const { status, body } = await getJson(`/${version}/foo`);
+            assert.equal(status, 404);
+            assert.equal(body.error, `Invalid API version (${version}).`);
+        }
+    });
+
     test('non-numeric count/size/width params return 400', async () => {
         assert.equal((await getJson('/v4/address?count=abc')).status, 400);
         assert.equal((await getJson('/v4/cron?expr=*%20*%20*%20*%20*&count=abc')).status, 400);
