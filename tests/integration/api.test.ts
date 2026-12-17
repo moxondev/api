@@ -2087,6 +2087,81 @@ describe('GET /v6/contrast', () => {
     });
 });
 
+describe('GET /v6/plate', () => {
+    test('answers one fake plate of a random country by default', async () => {
+        const { status, body } = await getJson('/v6/plate');
+        assert.equal(status, 200);
+        const plates = body.plates as Record<string, unknown>[];
+        assert.equal(plates.length, 1);
+        assert.equal(plates[0]!.mode, 'fake');
+        assert.ok(plates[0]!.rule);
+    });
+
+    test('answers the plates of a country and a mode', async () => {
+        const { body } = await getJson('/v6/plate?country=de&mode=probable&count=3');
+        const plates = body.plates as Record<string, unknown>[];
+        assert.equal(plates.length, 3);
+        for (const p of plates) {
+            assert.equal(p.countryCode, 'DE');
+            assert.equal(p.mode, 'probable');
+            assert.equal(p.rule, null);
+            assert.match(p.plate as string, /^[A-Z]{1,3}-[A-Z]{1,2} \d{1,4}$/);
+        }
+    });
+
+    test('accepts gb for the United Kingdom and any case', async () => {
+        const gb = await getJson('/v6/plate?country=GB');
+        assert.equal((gb.body.plates as Record<string, unknown>[])[0]!.countryCode, 'UK');
+        const fr = await getJson('/v6/plate?country=Fr&mode=fake');
+        assert.equal((fr.body.plates as Record<string, unknown>[])[0]!.countryCode, 'FR');
+    });
+
+    test('treats an empty country as none', async () => {
+        const { status } = await getJson('/v6/plate?country=');
+        assert.equal(status, 200);
+    });
+
+    const failures: [string, string, string][] = [
+        ['an unknown country', '/v6/plate?country=xx', 'Unknown country code "xx". Supported: de, es, fr, it, uk'],
+        ['an unknown mode', '/v6/plate?mode=real', 'Mode must be "fake" or "probable"'],
+        ['an empty mode', '/v6/plate?mode=', 'Mode must be "fake" or "probable"'],
+        ['a count of 0', '/v6/plate?count=0', 'Count must be an integer between 1 and 10'],
+        ['a count of 11', '/v6/plate?count=11', 'Count must be an integer between 1 and 10'],
+        ['a fractional count', '/v6/plate?count=1.5', 'Count must be an integer between 1 and 10'],
+        ['a count with trailing text', '/v6/plate?count=3abc', 'Count must be an integer between 1 and 10'],
+        ['a repeated count', '/v6/plate?count=1&count=2', 'Count must be an integer between 1 and 10'],
+        ['a repeated country', '/v6/plate?country=fr&country=de', 'Please provide a valid country (&country={code})'],
+        ['a repeated mode', '/v6/plate?mode=fake&mode=probable', 'Mode must be "fake" or "probable"'],
+    ];
+    for (const [name, path, message] of failures) {
+        test(`${name} returns 400`, async () => {
+            const { status, body } = await getJson(path);
+            assert.equal(status, 400);
+            assert.equal(body.message, 'Bad Request');
+            assert.equal(body.error, message);
+        });
+    }
+
+    test('is not available in v4 and v5', async () => {
+        for (const version of ['v4', 'v5']) {
+            const { status, body } = await getJson(`/${version}/plate`);
+            assert.equal(status, 404);
+            assert.equal(body.message, 'Not Found');
+            assert.equal(body.error, `Endpoint not available in ${version}.`);
+            assert.equal('code' in body, false);
+        }
+    });
+
+    test('is listed in v6 only', async () => {
+        const v6 = (await getJson('/v6')).body.endpoints as Record<string, Record<string, string>>;
+        assert.equal(v6.get!.plate, '/v6/plate(?country={fr|de|es|it|uk}&mode={fake|probable}&count={n})');
+        const v5 = (await getJson('/v5')).body.endpoints as Record<string, Record<string, string>>;
+        assert.equal('plate' in v5.get!, false);
+        const v4 = (await getJson('/v4')).body.endpoints as Record<string, Record<string, string>>;
+        assert.equal('plate' in v4.get!, false);
+    });
+});
+
 describe('GET /v4/avatar', () => {
     test('returns PNG by default', async () => {
         const res = await fetch(`${baseUrl}/v4/avatar?seed=test`);
