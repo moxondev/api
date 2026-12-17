@@ -49,6 +49,27 @@ describe('manifest', () => {
         assert.deepEqual(hash.params.encoding?.options, ['hex', 'base64']);
     });
 
+    test('describes /plate', () => {
+        const plate = manifest.find((e) => e.name === 'plate');
+        assert.ok(plate);
+        assert.equal(plate.method, 'get');
+        assert.equal(plate.category, 'fakeData');
+        assert.equal(plate.since, 6);
+        assert.deepEqual(plate.params.mode?.options, ['fake', 'probable']);
+        assert.equal(plate.params.mode?.default, 'fake');
+        assert.equal(plate.params.count?.type, 'integer');
+    });
+
+    test('lists the countries of /plate as the module supports them', () => {
+        const options = manifest.find((e) => e.name === 'plate')?.params.country?.options;
+        const supported = ['de', 'es', 'fr', 'it', 'uk'];
+        assert.deepEqual([...(options ?? [])].sort(), supported);
+        for (const code of supported) assert.equal(latest.plate(code).plates.length, 1);
+        assert.throws(() => latest.plate('xx'), {
+            message: `Unknown country code "xx". Supported: ${supported.join(', ')}`,
+        });
+    });
+
     test('flags the option parameters that answer missing before an unknown option', () => {
         const flagged: Record<string, string> = {
             algorithms: 'method',
