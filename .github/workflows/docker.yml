@@ -3,8 +3,6 @@ name: moxon docker image
 on:
     release:
         types: [published]
-    push:
-        branches: ["master"]
     workflow_dispatch:
 
 concurrency:
@@ -39,7 +37,7 @@ jobs:
             - uses: docker/setup-qemu-action@v4
             - uses: docker/setup-buildx-action@v4
 
-            # Tags on a release (semver, latest) and on master (edge), any other run only builds
+            # Tags only on a release (semver, latest), any other run only builds
             - uses: docker/metadata-action@v6
               id: meta
               with:
@@ -48,7 +46,6 @@ jobs:
                       type=semver,pattern={{version}}
                       type=semver,pattern={{major}}.{{minor}}
                       type=semver,pattern={{major}}
-                      type=edge,branch=master
 
             - uses: docker/build-push-action@v7
               with:
