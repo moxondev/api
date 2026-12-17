@@ -279,11 +279,10 @@ A public image is published to the GitHub Container Registry for `linux/amd64` a
 $ docker run -d --name moxon -p 3000:3000 ghcr.io/moxondev/api:latest
 ```
 
-| Tag                 | What it points to                                   |
-| ------------------- | --------------------------------------------------- |
-| `6.4.0`, `6.4`, `6` | A release, down to the minor and the major version  |
-| `latest`            | The most recent stable release                      |
-| `edge`              | The tip of the default branch, ahead of any release |
+| Tag                 | What it points to                                  |
+| ------------------- | -------------------------------------------------- |
+| `6.4.0`, `6.4`, `6` | A release, down to the minor and the major version |
+| `latest`            | The most recent stable release                     |
 
 Variables go in with `-e`, or in a file with `--env-file`. The image runs as the unprivileged `node` user and writes nothing to disk, so it also starts with a read-only filesystem:
 
