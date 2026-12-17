@@ -28,6 +28,7 @@ import otp from './otp.js';
 import palette from './palette.js';
 import password from './password.js';
 import personal from './personal.js';
+import plate from './plate.js';
 import pow from './pow.js';
 import read from './read.js';
 import regex from './regex.js';
@@ -74,6 +75,7 @@ export const endpoints: Endpoint[] = [
     palette,
     password,
     personal,
+    plate,
     pow,
     read,
     regex,
