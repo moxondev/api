@@ -249,6 +249,10 @@ const v6 = {
                 name: 'contrast',
                 path: '/contrast?fg={hex}&bg={hex}',
             },
+            {
+                name: 'plate',
+                path: '/plate(?country={fr|de|es|it|uk}&mode={fake|probable}&count={n})',
+            },
         ],
     ),
     post: merge(
