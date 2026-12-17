@@ -80,7 +80,7 @@ console.log(user.username);
 | **Crypto**         | `asymmetric` `asymmetricAsync` `symmetric` `hash` `jwt` `otp` `token` `password` `captcha` |
 | **Math & data**    | **`matrix`** **`algorithms`** `evaluate` `statistics` `convert` `csv`                      |
 | **Text**           | **`text`** **`encode`** **`validate`** `caseConvert` `levenshtein` `regex` `parseUrl`      |
-| **Graphics**       | **`chart`** `badge` `barcode` `qrcode` `avatar` `placeholder` `color` `palette`            |
+| **Graphics**       | **`chart`** `badge` `barcode` `qrcode` `avatar` `placeholder` `color` `palette` `contrast` |
 | **Fake data**      | `personal` `address` `credit` `username` `dice` `domain` `agent`                           |
 | **Network & time** | `ip` `geo` `time` `cron` `hyperplanning`                                                   |
 | **Stateful**       | `chat` `tic_tac_toe`                                                                       |
@@ -205,7 +205,7 @@ console.log(hash.example); // { text: 'hello', method: 'sha256' }
 
 A parameter lists its `type`, its fixed `options` and its `default`. It is marked `required` only when a request without it is refused before the endpoint runs; the other checks stay with the endpoint, so a parameter that is not marked can still be mandatory.
 
-> _The manifest is experimental, and its shape may still change in a minor release. It lists the 41 endpoints that answer plain JSON and keep no state, as 42 entries because `levenshtein` is a GET until `v5` and a POST from `v6`. The endpoints that answer an image, keep a state (chat, tic-tac-toe, the verification of captcha and proof of work) or describe the API itself are not declared yet._
+> _The manifest is experimental, and its shape may still change in a minor release. It lists the 42 endpoints that answer plain JSON and keep no state, as 43 entries because `levenshtein` is a GET until `v5` and a POST from `v6`. The endpoints that answer an image, keep a state (chat, tic-tac-toe, the verification of captcha and proof of work) or describe the API itself are not declared yet._
 
 ## Running the server
 
@@ -304,11 +304,11 @@ The image checks itself: `docker ps` reports it `healthy` once `GET /` answers. 
 
 ## Versioning
 
-| Version | What it changes                                                                                                                                                                        |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `v4`    | The first fully typed version, and the one that introduced the PATCH and DELETE routes                                                                                                 |
-| `v5`    | Adds `base`, `case`, `csv`, `diff`, `evaluate`, `pow`, `read`, `semver`, `url`, `uuid`, asymmetric and symmetric crypto, charts, JWT, matrices and OTP                                 |
-| `v6`    | Adds `badge`, the captcha answers with a signed token by default, `levenshtein` moves to POST, chat and tic-tac-toe carry their identifiers in the body, `hyperplanning` is deprecated |
+| Version | What it changes                                                                                                                                                                                       |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v4`    | The first fully typed version, and the one that introduced the PATCH and DELETE routes                                                                                                                |
+| `v5`    | Adds `base`, `case`, `csv`, `diff`, `evaluate`, `pow`, `read`, `semver`, `url`, `uuid`, asymmetric and symmetric crypto, charts, JWT, matrices and OTP                                                |
+| `v6`    | Adds `badge` and `contrast`, the captcha answers with a signed token by default, `levenshtein` moves to POST, chat and tic-tac-toe carry their identifiers in the body, `hyperplanning` is deprecated |
 
 Every version is fully typed. The package root always tracks the latest one.
 
