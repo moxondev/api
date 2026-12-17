@@ -71,6 +71,7 @@ export const MAX_PASSWORD_LENGTH = 128;
 export const MAX_PASSWORD_COUNT = 20;
 export const MAX_MATRIX_SIZE = 20;
 export const MAX_PATTERN_LENGTH = 200;
+export const MAX_PLATE_COUNT = 10;
 export const MAX_POW_DIFFICULTY = 6;
 export const MAX_PRIME_LIST = 10_000;
 export const MAX_PRIVATE_CHATS = 1000;
