@@ -222,13 +222,13 @@ $ npm run build && npm start
 ```
 
 ```console
-> @moxon/api@6.4.0 build
+> @moxon/api@6.5.0 build
 > npm run clean && tsc
 
-> @moxon/api@6.4.0 clean
+> @moxon/api@6.5.0 clean
 > node -e "require('node:fs').rmSync('dist', { recursive: true, force: true })"
 
-> @moxon/api@6.4.0 start
+> @moxon/api@6.5.0 start
 > node dist/app.js
 
 API is running on
@@ -281,7 +281,7 @@ $ docker run -d --name moxon -p 3000:3000 ghcr.io/moxondev/api:latest
 
 | Tag                 | What it points to                                  |
 | ------------------- | -------------------------------------------------- |
-| `6.4.0`, `6.4`, `6` | A release, down to the minor and the major version |
+| `6.5.0`, `6.5`, `6` | A release, down to the minor and the major version |
 | `latest`            | The most recent stable release                     |
 
 Variables go in with `-e`, or in a file with `--env-file`. The image runs as the unprivileged `node` user and writes nothing to disk, so it also starts with a read-only filesystem:
